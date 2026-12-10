@@ -1007,7 +1007,7 @@ THIS SOFTWARE.
 .story-columns{grid-template-columns:repeat(var(--columns),minmax(0,1fr))}
 #story-details .story-column-track{height:clamp(100px,21vh,215px);width:min(69%,132px)}
 #defense-story[data-kind="trends"] #story-scene .story-trend{margin-block:8px 10px}
-#defense-story[data-kind="trends"] #story-scene .story-column-track{height:clamp(50px,9vh,95px)}
+#defense-story[data-kind="trends"] #story-scene .story-column-track{height:clamp(62px,13vh,126px)}
 #defense-story[data-kind="trends"] .story-slide .story-cards{grid-template-columns:repeat(4,minmax(0,1fr))}
 .story-annual{padding:14px 0 0;border-top:1px solid var(--story-line)}
 .story-annual h2{font-size:clamp(19px,2vw,26px);margin-bottom:8px}
@@ -1077,11 +1077,12 @@ THIS SOFTWARE.
   .story-sensitivity .receipts-chart{display:flex;flex-direction:column;justify-content:center;height:100%}
 }
 @media(max-height:800px){
+  #defense-story[data-kind="trends"] .story-slide{padding-bottom:10px}
   #defense-story[data-kind="trends"] .story-slide .story-cards{margin-bottom:9px}
   #defense-story[data-kind="trends"] .story-slide .story-card p{line-height:1.28}
   #defense-story[data-kind="trends"] .story-slide .story-card h2{font-size:clamp(16px,1.7vw,21px)}
   #defense-story[data-kind="trends"] #story-scene .story-trend{padding-block:8px}
-  #defense-story[data-kind="trends"] #story-scene .story-column-track{height:45px}
+  #defense-story[data-kind="trends"] #story-scene .story-column-track{height:clamp(61px,10.4vh,83px)}
   #defense-story[data-kind="trends"] #story-scene .story-trend .story-source{margin-top:4px}
   #story-map-slot .story-country-column{gap:7px}
   #story-map-slot .story-country-column .market-finance :is(th,td){padding:3px}
@@ -1097,9 +1098,12 @@ THIS SOFTWARE.
 #defense-story[data-kind="cover"] .story-project-summary .story-metric{color:#fff}
 .story-project-summary,.story-process{width:100%;margin-inline:auto}
 .story-project-summary .story-metric{justify-content:center;container-type:inline-size}
-#defense-story[data-kind="cover"] .story-project-summary .story-metric{flex-direction:column;justify-content:center}
-#defense-story[data-kind="cover"] .story-project-summary .story-summary-value{order:-1;white-space:nowrap;font-size:clamp(18px,14cqw,49px)}
+#defense-story[data-kind="cover"] .story-project-summary .story-metric{flex-direction:column;justify-content:flex-start;padding-top:clamp(20px,4.5vh,48px)}
+#defense-story[data-kind="cover"] .story-project-summary .story-summary-value{order:-1;white-space:nowrap;font-size:clamp(23px,23cqw,65px)}
 #defense-story[data-kind="cover"] .story-project-summary .story-summary-definition{font-size:clamp(13px,1vw,16px);font-weight:550;letter-spacing:normal;line-height:1.35;white-space:normal}
+.story-summary-unit{font-size:.53em;letter-spacing:-.03em}
+.story-project-summary .story-metric dt{margin-top:5px;font-size:clamp(14px,1.25vw,19px)}
+.story-project-summary .story-summary-definition{margin-top:5px}
 .story-project-summary .story-card p{max-width:38ch}
 #defense-story[data-kind="trends"] #story-scene .story-column-track{width:min(68%,240px)}
 .story-hypothesis-grid .story-trend{margin:0}
@@ -1107,11 +1111,12 @@ THIS SOFTWARE.
 .story-hypothesis-grid .story-trend figcaption{font-size:clamp(16px,1.6vw,22px)}
 .story-chart-note{margin-top:5px;font-size:14px}
 .story-observations,.story-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;list-style:none;padding:0;margin:0}
-.story-observations li{display:flex;flex-direction:column;gap:14px;padding:clamp(18px,2.4vw,36px);background:white;border-radius:22px}
+.story-observations li{display:grid;grid-template-rows:1fr auto 1fr;gap:12px;padding:clamp(18px,2.4vw,36px);background:white;border-radius:22px}
 .story-observations h3,.story-steps h3{margin:0;font-size:clamp(19px,2.15vw,32px);line-height:1.16;letter-spacing:-.03em}
 .story-observations p,.story-steps p{margin:0;font-size:clamp(16px,1.55vw,24px)}
 .story-observations .story-question{font-weight:750}
-.story-question-arrow{color:var(--story-green);font-size:27px;font-weight:800;line-height:1}
+.story-observation{align-self:end;display:grid;gap:10px}
+.story-question-arrow{justify-self:center;align-self:center;color:var(--story-green);font-size:27px;font-weight:800;line-height:1}
 .story-steps{gap:clamp(26px,4vw,59px)}
 .story-steps li{position:relative;display:flex;flex-direction:column;justify-content:center;gap:clamp(12px,2vh,24px);padding:clamp(18px,3vw,42px);border-radius:26px;background:#e4f3e8}
 .story-steps li:nth-child(2){background:#fce5e5}
@@ -1134,7 +1139,6 @@ THIS SOFTWARE.
   .story-project-summary .story-card p{font-size:clamp(17px,1.8vw,25px)}
   .story-process{display:grid;margin-block:0;grid-template-rows:auto 1fr;gap:14px}
   .story-observations{min-height:44dvh}
-  .story-observations li{justify-content:center}
   .story-hypothesis-grid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);align-items:stretch;gap:16px}
   .story-hypothesis-facts :is(.story-stats,.story-cards){grid-template-columns:repeat(2,minmax(0,1fr));margin:0}
   .story-hypothesis-facts .story-cards{margin-top:10px}
@@ -1144,6 +1148,34 @@ THIS SOFTWARE.
   .story-observations,.story-steps{grid-template-columns:1fr}
   .story-steps li:not(:last-child)::after{content:"↓";left:50%;top:100%;transform:translateX(-50%)}
 }
+
+.story-team{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:20px 0}
+.story-team .story-card{padding:clamp(12px,1.3vw,19px);border-top:3px solid #70b790}
+.story-team .story-card:nth-child(even){border-top-color:#db7c80}
+.story-team .story-card p{font-size:clamp(13px,1.12vw,17px);line-height:1.42}
+.story-team-portrait{position:relative;display:grid;place-items:center;overflow:hidden;height:clamp(76px,15vh,143px);margin-bottom:14px;border-radius:13px;background:#dcece2;color:#176540;font-size:clamp(32px,5vw,71px);font-weight:800}
+.story-team-portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 38%;opacity:0}
+.story-team-portrait.has-photo img{opacity:1}
+.story-team-portrait.has-photo span{visibility:hidden}
+.story-annual-note{margin-top:10px;color:#425b50;font-size:clamp(15px,1.35vw,20px);font-weight:650;line-height:1.3}
+#defense-story[data-kind="implementation"] .story-rollout .story-card{padding-block:clamp(12px,2.4vh,24px)}
+.story-rollout dl{display:grid;gap:clamp(6px,1.2vh,12px);margin:0}
+.story-rollout dl>div{border-top:1px solid #dfe5e1;padding-top:clamp(5px,.8vh,9px)}
+.story-rollout dt{color:#425b50;font-size:clamp(12px,1.1vw,16px);font-weight:750;line-height:1.2}
+.story-rollout dd{margin-top:3px;font-size:clamp(13px,1.16vw,17px);line-height:1.3}
+@media(min-width:1000px){
+  #defense-story[data-kind="trends"] #story-scene .story-lead{max-width:none;font-size:clamp(16px,1.6vw,23px)}
+  #defense-story[data-kind="markets"] .story-slide h1{max-width:none;font-size:clamp(32px,3.8vw,60px)}
+  #defense-story[data-kind="markets"] .story-funnel{margin-block:clamp(18px,3.8vh,38px)}
+  #defense-story[data-kind="markets"] .story-slide .story-takeaway{margin-top:clamp(15px,3vh,28px)}
+}
+@media(max-height:800px){
+  #defense-story[data-kind="implementation"] .story-slide{padding-bottom:9px}
+  #defense-story[data-kind="implementation"] .story-rollout .story-card{padding-block:10px}
+  .story-rollout dl{gap:6px}
+  .story-rollout dl>div{padding-top:5px}
+}
+@media(max-width:999px){.story-team{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))}}
 
 </style>
 </head>
@@ -3632,12 +3664,20 @@ mapStyle();
   financePanel.append(el('h2','','Итоги проекта'),el('p','','Базовый сценарий · полный вариант на 15 рынков'));
   workspace.append(financePanel);
 
+  const teamPortraits = {};
+
   // Content, evidence and chart labels for the draft. The spoken script is separate.
   const screens = [
     {chapter:'Итоговая защита',kind:'cover',title:'Международная экспансия «Пятёрочки»',subtitle:'От исследования X5 и проверки спроса до экономики по сценариям и интерактивного глобуса.',
       stats:[['2027–2031','горизонт программы'],['15','рынков в полной модели'],['3','волны экспансии']]},
     {chapter:'Команда',kind:'team',title:'Пять участников проекта',subtitle:'Исследование → выбор инициативы → проверка → экономика и внедрение → демонстрация.',
-      cards:[['Айвар','Диагностика, выбор области и общая история.'],['Серёга','Приоритизация инициатив и сравнение рынков.'],['Аня','Проверка гипотез и выводы опроса.'],['Тимофей','Риски, экономика и план внедрения.'],['Илья','Создал интерактивный глобус, оформлял презентации и другие визуальные материалы проекта, координировал работу команды.']]},
+      team:[
+        ['Айвар','Изучил СТМ, дискаунтеры и демографию. Предложил 13 идей для экспансии, изучил партнёров и проверил локации. Подготовил сценарий защиты и свёл результаты опроса.'],
+        ['Сергей','Разработал финмодель, изучил конкурентов и подобрал локации для MVP. Оценил риски и предложил более устойчивый вариант экспансии.'],
+        ['Аня','Провела интервью с франчайзи и искала партнёров. Подготовила план внедрения и критерии перехода между волнами.'],
+        ['Тимофей','Проверял гипотезы, проводил опрос в Казахстане и Кыргызстане и собирал материалы для исследования.'],
+        ['Илья','Создал интерактивный глобус, оформлял презентации и другие визуальные материалы, координировал работу команды.'],
+      ]},
     {chapter:'Диагностика',kind:'trends',chart:{title:'Доля населения России в возрасте 65+',data:[['1990',10],['2025',17.8],['2050',23.8,true]],unit:'%',max:27,source:'Итоговая презентация по трендам · демография · 2050 — средний сценарий ООН'},title:'Где «Пятёрочке» искать рост?',subtitle:'Первый блок связал глобальные тренды с решениями, на которые розничная сеть может влиять.',
       cards:[['Демография','Возраст и состав домохозяйств влияют на размер корзины и формат покупки.'],['Автоматизация','Технологии меняют стоимость повторяющихся процессов в магазинах и на складах.'],['Торговля и поставки','Торговые связи влияют на доступность поставщиков и стоимость выхода на соседние рынки.'],['Климат','Жара и погодные сбои влияют на холодовую цепь, списания и энергозатраты.']],
       takeaway:'После обратной связи связали каждый тренд с конкретной бизнес-гипотезой.',source:'Блок 1 · доработанное исследование трендов'},
@@ -3669,7 +3709,11 @@ mapStyle();
       table:{headers:['Вариант','Точек к 2031','NPV в базе','NPV в тесте'],rows:[['15 рынков','1 226','+1 369 млн ₽','−171 млн ₽'],['8 рынков','945','+1 745 млн ₽','+400 млн ₽'],['6 рынков','780','+1 721 млн ₽','+486 млн ₽']]},
       takeaway:'Вариант на шесть рынков — пять целевых стран и Малайзия при подтверждении партнёра.',source:'Финмодель ДЗ 3.2 · X5-Strategy, «Сравнение»'},
     {chapter:'Внедрение',kind:'implementation',title:'Как запускаем и когда расширяемся',subtitle:'Три волны по календарю финмодели. Следующие запуски зависят от результатов проверок.',
-      cards:[['2027 · Пилоты','Казахстан — июль, Кыргызстан — октябрь. Директор по франшизе. Команда запуска из 5–7 человек, ИТ-интеграторы и юристы.'],['2028–2029 · Расширение','Старт в Узбекистане в июле 2028. Региональный директор. Менеджеры по партнёрам, локализация ИТ и аудит.'],['2030–2031 · Сложные рынки','Первый старт в календаре — июль 2030. Вице-президент по глобальному развитию. Команда сделок и совместных предприятий, адаптация под местные рынки.']],
+      rollout:[
+        ['2027 · Пилоты','Казахстан — июль, Кыргызстан — октябрь.','Директор по франшизе.','Команда запуска из 5–7 человек, ИТ-интеграторы и юристы.'],
+        ['2028–2029 · Расширение','Узбекистан — июль 2028 года.','Региональный директор.','Менеджеры по партнёрам, локализация ИТ и аудит.'],
+        ['2030–2031 · Сложные рынки','Первый запуск — июль 2030 года.','Вице-президент по глобальному развитию.','Команда сделок и совместных предприятий, адаптация под местные рынки.'],
+      ],
       checks:[['Переход 1 → 2','Трафик пилотов ≥90% плана, EBITDA оператора >0, финансирование подтверждено.'],['Переход 2 → 3','Сверяем темп открытий и долю логистики и закупок в выручке. Роялти и взносы второй волны должны покрывать расходы дирекции.']],
       takeaway:'План на конец 2028 года — 115 магазинов в пилотных странах: 96 в Казахстане и 19 в Кыргызстане. Если критерии не выполнены, продлеваем проверку на 6–12 месяцев.',source:'План внедрения · финмодель ДЗ 3.2'},
     {chapter:'Демонстрация MVP',kind:'guide',title:'2027 · первая волна',subtitle:'Начинаем с пилотного Казахстана.',
@@ -3817,6 +3861,8 @@ mapStyle();
       }
       result.append(row);
     }
+    if (item.team) result.append(renderTeam(item.team));
+    if (item.rollout) result.append(renderRollout(item.rollout));
     if (item.cards) {
       const grid = el('div','story-cards');
       for (const [label,description] of item.cards) {
@@ -3990,6 +4036,43 @@ mapStyle();
     return svg;
   }
 
+  function renderTeam(members) {
+    const grid = el('div','story-team');
+    for (const [name,description] of members) {
+      const card = el('section','story-card');
+      const portrait = el('div','story-team-portrait');
+      portrait.setAttribute('aria-hidden','true');
+      portrait.append(el('span','',name[0]));
+      if (teamPortraits[name]) {
+        const photo = el('img');
+        photo.alt = '';
+        photo.addEventListener('load',() => portrait.classList.add('has-photo'),{once:true});
+        photo.src = teamPortraits[name];
+        portrait.append(photo);
+      }
+      card.append(portrait,el('h2','',name),paragraph(description));
+      grid.append(card);
+    }
+    return grid;
+  }
+
+  function renderRollout(waves) {
+    const grid = el('div','story-cards story-rollout');
+    const labels = ['Сроки запуска','Ответственный за волну','Команда и ресурсы'];
+    for (const [title,...fields] of waves) {
+      const card = el('section','story-card');
+      const details = el('dl');
+      fields.forEach((value,index) => {
+        const field = el('div');
+        field.append(el('dt','',labels[index]),el('dd','',value));
+        details.append(field);
+      });
+      card.append(el('h2','',title),details);
+      grid.append(card);
+    }
+    return grid;
+  }
+
   function renderProjectSummary() {
     const metrics = [
       ['net_receipts','Поступления после налогов','Сколько денег получит X5 после налогов, до выплат по проекту.'],
@@ -4001,7 +4084,10 @@ mapStyle();
     for (const [field,label,description] of metrics) {
       const total = field ? formatRubles(cumulativeAmounts(baseProgram,field).at(-1)) : '5,22 млрд ₽';
       const card = el('div','story-metric');
-      const value = el('dd','story-summary-value',total);
+      const [amount, ...unit] = total.split(' ');
+      const value = el('dd','story-summary-value');
+      value.append(el('span','',amount));
+      if (unit.length) value.append(document.createTextNode(' '),el('span','story-summary-unit',unit.join(' ')));
       card.append(el('dt','',label),value,el('dd','story-summary-definition',description));
       row.append(card);
     }
@@ -4017,7 +4103,7 @@ mapStyle();
       cell.append(el('dt','',SCENARIOS[index].name),el('dd','',value),el('span','',share));
       row.append(cell);
     }
-    block.append(row,paragraph('Проценты показывают долю от чистой прибыли ООО «Агроторг» в 2025 году (23,90 млрд ₽).','story-source'));
+    block.append(row,paragraph('Проценты показывают, какую долю составляет прибыль проекта за 2031 год от чистой прибыли ООО «Агроторг» за 2025 год (23,90 млрд ₽).','story-annual-note'));
     return block;
   }
 
@@ -4087,11 +4173,14 @@ mapStyle();
     for (const [index,[heading,fact,question]] of entries.entries()) {
       const card = el('li');
       if (steps) card.append(el('span','story-step-number',`0${index+1}`));
-      card.append(el('h3','',heading),paragraph(fact));
       if (question) {
+        const observation = el('div','story-observation');
+        observation.append(el('h3','',heading),paragraph(fact));
         const arrow = el('span','story-question-arrow','↓');
         arrow.setAttribute('aria-hidden','true');
-        card.append(arrow,paragraph(question,'story-question'));
+        card.append(observation,arrow,paragraph(question,'story-question'));
+      } else {
+        card.append(el('h3','',heading),paragraph(fact));
       }
       list.append(card);
     }
