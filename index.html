@@ -833,8 +833,9 @@ THIS SOFTWARE.
 .story-brand img{display:block;flex:none}
 .story-brand b{color:var(--story-red)}
 #defense-story .story-top .story-close{padding:0;width:44px;font-size:27px;line-height:1}
-.story-content{min-height:0;overflow:auto;overscroll-behavior:contain}
-#defense-story:not([data-kind="guide"]) #story-scene{min-height:100%}
+.story-content{min-height:0;overflow:auto;overscroll-behavior:contain;position:relative}
+#defense-story:not([data-kind="guide"]) :is(#story-scene,#story-details){min-height:100%}
+#defense-story:not([data-kind="guide"]) #story-details{background:#edf4ee;border-top:1px solid var(--story-line)}
 .story-slide{max-width:1390px;margin:auto;padding:clamp(22px,4.2vw,66px) clamp(20px,5vw,75px) 25px;animation:story-enter .36s ease both}
 @keyframes story-enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 .story-slide h1{max-width:1050px;margin:0;padding:0;border:0;color:inherit;font-size:clamp(32px,5.25vw,76px);line-height:1.04;letter-spacing:-.064em}
@@ -875,7 +876,7 @@ THIS SOFTWARE.
 .story-table th,.story-table td{padding:10px 12px;text-align:right;border-top:1px solid var(--story-line);white-space:nowrap}
 .story-table th:first-child{text-align:left}
 .story-table tbody tr:last-child{background:#dceee0}
-.story-extra{max-width:1390px;margin:auto;padding:32px clamp(20px,5vw,75px) 48px;border-top:1px solid var(--story-line)}
+.story-extra{max-width:1390px;margin:auto;padding:clamp(23px,3vw,44px) clamp(20px,5vw,75px) 30px}
 .story-extra>h2{font-size:clamp(26px,4vw,47px);letter-spacing:-.04em;margin-bottom:12px}
 .story-extra>p{margin-bottom:14px;font-size:18px}
 .story-extra>*{transition:opacity .34s ease,transform .34s ease}
@@ -883,11 +884,26 @@ THIS SOFTWARE.
 .story-funnel{display:grid;gap:8px;list-style:none;padding:0;max-width:870px}
 .story-funnel li{position:relative;isolation:isolate;display:flex;align-items:center;gap:14px;min-height:50px;padding:8px 14px;border-radius:10px;background:#edf2ed;overflow:hidden}
 .story-funnel strong{font-size:23px}
+.story-extra .receipts-chart{max-width:660px}
+.story-extra .receipts-chart svg{max-height:140px}
+.story-trend{max-width:900px;margin:12px 0 16px;padding:12px 16px;border:1px solid var(--story-line);border-radius:16px;background:#fff}
+.story-trend figcaption{font-size:clamp(16px,2vw,24px);font-weight:800;letter-spacing:-.03em}
+.story-columns{list-style:none;padding:0 0 5px;margin:8px 0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center}
+.story-columns li{display:grid;gap:3px;font-size:clamp(11px,1.3vw,16px);font-variant-numeric:tabular-nums}
+.story-columns strong{color:var(--story-green)}
+.story-column-track{position:relative;display:block;width:min(64%,72px);height:clamp(58px,10vh,105px);margin:auto;border-bottom:1px solid var(--story-line)}
+.story-column-fill{position:absolute;inset:auto 0 0;height:var(--extent);background:#158049;border-radius:4px 4px 0 0;transform-origin:bottom;animation:story-column .48s ease both}
+.is-forecast .story-column-fill{background:repeating-linear-gradient(135deg,#a8d1b3 0 5px,#daeee0 5px 10px)}
+.story-chart-legend{font-size:14px;color:#425b50}
+@keyframes story-column{from{transform:scaleY(0)}}
+.story-await-reveal .story-column-fill{animation:none;transform:scaleY(0)}
 .story-await-reveal .story-bar-fill{animation:none;transform:scaleX(0)}
 .story-nav{border:0;border-top:1px solid var(--story-line);position:relative}
 .story-nav::before{content:'';position:absolute;left:0;top:-2px;height:3px;width:var(--story-progress);background:var(--story-red);transition:width .28s}
 #story-index{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:750}
 .story-keyhint{color:#425b50;font-size:14px}
+#defense-story #story-page-toggle{display:inline-flex;align-items:center;gap:7px;background:#e6f3e8;border-color:#acd1b5;color:var(--story-green)}
+#story-page-toggle [aria-hidden]{font-size:19px;line-height:1}
 #defense-story #story-next{margin-left:auto;color:white;background:var(--story-red);border-color:var(--story-red)}
 #defense-story #story-next:hover{background:var(--story-red-dark)}
 #defense-story[data-kind="cover"] #story-scene{background:radial-gradient(ellipse at 87% 38%,#207849 0,transparent 58%),#073723;color:white;display:grid;align-items:center}
@@ -916,7 +932,7 @@ THIS SOFTWARE.
 .story-finance-panel .program-overview{grid-template-columns:1fr;margin-bottom:15px;gap:12px}
 .story-finance-panel .program-table th,.story-finance-panel .program-table td{padding:6px}
 .story-finance-panel .receipts-chart svg{max-height:100px}
-.story-finance-panel .receipts-line{stroke-dasharray:1;stroke-dashoffset:0;animation:story-line .65s .22s ease both}
+.story-finance-panel .receipts-line{stroke-dasharray:1;stroke-dashoffset:0;animation:story-line .65s .54s ease both}
 #defense-story[data-view="summary"] .marker{transition:none}
 #defense-story[data-view="summary"] .marker.is-entering{--alpha:1}
 @keyframes story-line{from{stroke-dashoffset:1}}
@@ -932,12 +948,13 @@ THIS SOFTWARE.
   .story-top,.story-nav{gap:9px;padding-inline:12px}
   .story-top p{font-size:13px}
   .story-keyhint{display:none}
+  #defense-story #story-page-toggle{padding-inline:10px}
   .story-slide{padding-inline:19px}
   .story-stats,.story-cards,.story-checks{grid-template-columns:1fr}
   #story-replay{right:12px;bottom:12px}
 }
 @media(max-height:760px){.story-slide{padding-top:22px}.story-lead{margin-bottom:13px}.story-slide h1{font-size:clamp(31px,4.4vw,63px)}}
-@media(prefers-reduced-motion:reduce){.story-slide,.story-bar-fill,.story-finance-panel .receipts-line{animation:none}.story-nav::before,.story-extra>*{transition:none}}
+@media(prefers-reduced-motion:reduce){.story-slide,.story-bar-fill,.story-column-fill,.story-finance-panel .receipts-line{animation:none}.story-nav::before,.story-extra>*{transition:none}}
 
 </style>
 </head>
@@ -3376,7 +3393,8 @@ mapStyle();
   <footer class="story-nav" aria-label="Навигация по презентации">
     <button id="story-back" type="button">Назад</button>
     <span id="story-index" aria-live="polite"></span>
-    <span class="story-keyhint">Пробел или стрелки</span>
+    <button id="story-page-toggle" type="button" aria-controls="story-details" hidden><span aria-hidden="true">↓</span><span class="story-page-label">Подробнее</span></button>
+    <span class="story-keyhint">← / → или пробел — по слайдам</span>
     <button id="story-next" type="button">Далее</button>
   </footer>
 </section>
@@ -3393,6 +3411,9 @@ mapStyle();
   const indexLabel = layer.querySelector('#story-index');
   const previous = layer.querySelector('#story-back');
   const next = layer.querySelector('#story-next');
+  const pageToggle = layer.querySelector('#story-page-toggle');
+  const pageArrow = pageToggle.querySelector('[aria-hidden]');
+  const pageLabel = pageToggle.querySelector('.story-page-label');
   const skip = layer.querySelector('#story-skip');
   const replay = document.querySelector('#story-replay');
   const mapSurfaces = [document.querySelector('.masthead'),document.querySelector('.workspace')];
@@ -3420,14 +3441,14 @@ mapStyle();
     {chapter:'Диагностика',title:'Где «Пятёрочке» искать рост?',subtitle:'Первый блок связал глобальные тренды с решениями, на которые розничная сеть может влиять.',
       cards:[['Демография','Возраст и состав домохозяйств влияют на размер корзины и формат покупки.'],['Автоматизация','Технологии меняют стоимость повторяющихся процессов в магазинах и на складах.'],['Торговля и поставки','Торговые связи влияют на доступность поставщиков и стоимость выхода на соседние рынки.'],['Климат','Жара и погодные сбои влияют на холодовую цепь, списания и энергозатраты.']],
       takeaway:'После обратной связи связали каждый тренд с конкретной бизнес-гипотезой.',source:'Блок 1 · доработанное исследование трендов'},
-    {chapter:'Выбор области',title:'От роста внутри сети к поиску новых покупателей',subtitle:'Сравнили автоматизацию для снижения издержек и международный рост для увеличения выручки.',
+    {chapter:'Выбор области',title:'Первую гипотезу о рынке пришлось пересмотреть',subtitle:'После сравнения автоматизации и международного роста мы предварительно наметили Алматы и Бишкек. Сравнения с другими рынками на тот момент ещё не было.',
       stats:[['+7,5%','реальный рост розницы Казахстана в 2025 году'],['20,5 млн','жителей Казахстана на 1 января 2026 года']],
-      cards:[['Автоматизация','Для расчёта эффекта нужны замеры конкретной операции и затраты на внедрение.'],['Международный рост','В Алматы проверяем, можно ли перенести формат повседневных покупок и привлечь новых клиентов.']],
-      takeaway:'Масштаб рынка обосновывает дальнейшую проверку спроса и конкурентоспособности.',source:'ДЗ 2.1 · выбор области · БНС Казахстана, 2025–2026'},
+      cards:[['Что показали цифры','Казахстан выглядел перспективным по масштабу и динамике розницы.'],['Что мы упустили','Данные по одной стране не обосновывали выбор городов и очередность выхода.']],
+      takeaway:'Отказались от первого выбора городов как основы плана и вернулись к сравнению рынков.',source:'ДЗ 2.1 · выбор области · БНС Казахстана, 2025–2026'},
     {chapter:'Выбор инициативы',kind:'rice',title:'Франшиза лидирует в предварительной оценке RICE',subtitle:'Сравнили четыре способа выхода по охвату, влиянию, уверенности и трудозатратам.',
       bars:[['Франшиза',120000,'120 000'],['Покупка местной сети',80000,'80 000'],['B2B-поставки СТМ',68000,'68 000'],['Пилот двух магазинов',12000,'12 000']],
       takeaway:'Местный партнёр помогает адаптировать формат и организовать закупки. Экономику выбранного способа проверяем отдельно.',source:'Data Dump · 05_RICE_А3 · оценки команды'},
-    {chapter:'Выбор рынков',kind:'markets',title:'От Алматы и Бишкека к трём волнам',subtitle:'Начальный выбор рынков требовал обоснования. Команда расширила поиск и сравнила страны по единым критериям.',
+    {chapter:'Выбор рынков',kind:'markets',title:'Расширили поиск и заново отобрали рынки',subtitle:'Сравнили страны по единым критериям. Казахстан и Кыргызстан вошли в первую волну нового плана. Конкретные районы и адреса ещё предстоит проверить.',
       stats:[['195','стран в базе'],['86','стран с данными для оценки'],['15','рынков в полной программе']],
       cards:[['1 · Пилоты','Казахстан и Кыргызстан. Проверка спроса, поставок и экономики магазина.'],['2 · Расширение','Шесть рынков в исходной модели. Очерёдность зависит от результатов пилота и готовности операторов.'],['3 · Сложные рынки','Семь рынков в исходной модели. Рассматриваются при отдельной оценке условий входа.']],
       takeaway:'Веса отбора: спрос, рост и конкуренция — по 25%, отношения с РФ — 15%, логистика — 10%.',source:'Предзащита · методика отбора рынков'},
@@ -3462,14 +3483,19 @@ mapStyle();
   const additionalSections = [
     {title:'Три масштаба решения',points:[['2 страны','Казахстан и Кыргызстан проверяют стартовый формат.'],['6 рынков','Вариант расширения при подтверждении партнёра в Малайзии.'],['15 рынков','Полный горизонт исходной финмодели.']]},
     {title:'Как устроена защита',points:[['Исследование','От диагностики X5 и отбора идей к выбору рынков.'],['Проверка и расчёт','Опрос покупателей, MVP, риски, финмодель и внедрение.'],['Демонстрация','Глобус, карточки и экономика по годам.']]},
-    {title:'Как тренды превратились в вопросы для X5',points:[['Покупатель','Как меняются регулярность походов и состав повседневной корзины?'],['Операции','Какие процессы дают выигрыш при автоматизации?'],['Поставки','Какие категории наиболее чувствительны к перебоям и затратам?']]},
-    {title:'Что ещё нужно проверить в Алматы',points:[['Спрос','Частоту визитов и ценность формата для жителей района.'],['Конкуренция','Сопоставимую корзину, наличие товаров и доступность местных магазинов.'],['Экономика входа','Аренду, персонал, поставки и реальный трафик.']]},
+    {title:'Как тренды превратились в вопросы для X5',points:[['Покупатель (демография)','Как меняются регулярность походов и состав повседневной корзины?'],['Операции (роботизация и ИИ)','Какие процессы дают выигрыш при автоматизации?'],['Поставки (торговля)','Какие категории наиболее чувствительны к перебоям и затратам?']],
+      chart:{title:'Доля топ-5 ритейлеров в обороте FMCG в России',data:[['2015',24.1],['2018',28.1],['2021',32.5],['2024',38.5],['2030',48,true],['2035',56,true],['2040',62,true]],unit:'%',max:70,source:'Данные и сценарный прогноз команды из блока 1 · INFOLine, Росстат и МСФО сетей'}},
+    {title:'От гипотезы к повторному отбору',points:[['1 · Наметили города','Алматы и Бишкек были предварительным ориентиром для проверки формата у дома.'],['2 · Увидели пробел','Не хватало сопоставимых данных о других рынках, конкуренции и условиях входа.'],['3 · Переделали подход','Расширили воронку, ввели общие критерии и выделили три волны.']]},
     {title:'Как читать RICE',points:[['Охват × влияние × уверенность','Оценка отражает предполагаемый эффект для покупателей и уверенность команды.'],['÷ трудозатраты','Трудозатраты меняют приоритет. Источник оценок — рабочий лист команды ДЗ 2.1.']]},
     {title:'Как сужали выборку',funnel:[['Страны в базе',195],['С данными для оценки',86],['Рынки в программе',15]],points:[['75%','Веса спроса, роста и конкуренции в сумме.'],['25%','Веса отношений с РФ и логистики в сумме.']]},
     {title:'Что проверим на фактических продажах',points:[['Первая покупка','Фиксируем первый чек и состав корзины.'],['Повторные визиты','Отслеживаем регулярность покупок и сравниваем с ожиданиями опроса.'],['Наличие','Сверяем запас ходовых товаров и причины упущенных продаж.']]},
-    {title:'Как устроена экономика формата',points:[['Группа магазинов','Плотность точек в районе помогает организовать общий маршрут поставок.'],['Местный оператор','Ведёт операционную деятельность и отвечает за экономику точки.'],['X5','Зарабатывает на роялти, взносах и торговой марже.']]},
+    {title:'Что взяли из международных аналогов',lead:'Масштабы приведены по предзащите. Сети работают в разных форматах и географиях.',points:[
+      ['7-Eleven · 85 000+ точек','Кластеры и местный мастер-франчайзи. Для первой волны проверяем плотность точек, общий маршрут и регулярность поставок.'],
+      ['Walmart · 11 000+ точек','Начало с соседних рынков и локализация. Перед переносом формата проверяем местную корзину, планировку и партнёра.'],
+      ['Auchan · 2 897 точек','Крупные форматы, затем усиление городских форматов. Сравниваем, как площадь и ассортимент влияют на экономику точки.']],
+      reference:'Бенчмарки из предзащиты, слайды 12–14: Seven & i, Walmart, Auchan Retail и ELO. По Auchan — данные на 30.06.2025, включая франшизы и цифровые точки.'},
     {title:'Что проверить до новых обязательств',points:[['Трафик','Фактические чеки по времени суток и повторные покупки.'],['Ликвидность','Помесячный платёжный календарь X5 и подтверждённый капитал партнёра.'],['Локации','Параметры помещения, условия договора и тест поставок.']]},
-    {title:'Тест чувствительности по масштабу',lead:'Поступления −15%, выплаты +15%. NPV указан для полного, восьми- и шестирыночного вариантов.'},
+    {title:'Тест чувствительности по масштабу',lead:'Поступления −15%, выплаты +15%. NPV указан для полного, восьми- и шестирыночного вариантов.',cashFlow:true},
     {title:'Контрольный срез на конец 2028 года',points:[['96 магазинов','Казахстан по базовому плану.'],['19 магазинов','Кыргызстан по базовому плану.'],['115 магазинов','Две пилотные страны вместе.']]},
   ];
 
@@ -3603,6 +3629,24 @@ mapStyle();
     return region;
   }
 
+  function renderTrend(chart) {
+    const graph = el('figure','story-trend');
+    graph.append(el('figcaption','',chart.title));
+    const columns = el('ol','story-columns');
+    for (const [label,value,forecast] of chart.data) {
+      const column = el('li',forecast ? 'is-forecast' : '');
+      const fill = el('span','story-column-fill');
+      fill.style.setProperty('--extent',`${100*value/chart.max}%`);
+      fill.setAttribute('aria-hidden','true');
+      const track = el('span','story-column-track');
+      track.append(fill);
+      column.append(el('strong','',`${formatter.format(value)}${chart.unit}`),track,el('span','',label));
+      columns.append(column);
+    }
+    graph.append(columns,paragraph('Зелёный — исторические данные. Штриховка — сценарный прогноз.','story-chart-legend'),paragraph(chart.source,'story-source'));
+    return graph;
+  }
+
   function renderAdditional(item, section) {
     const panel = el('section','story-extra');
     panel.append(el('h2','',section.title));
@@ -3620,6 +3664,13 @@ mapStyle();
       panel.append(funnel);
     }
     if (item.table) panel.append(renderComparison(item.table));
+    if (section.cashFlow) {
+      const rows = YEARS.map(value => data.programSummary?.find(row => row.scenario === 'base' && row.year === value))
+        .map(row => row && {...row,currency:'RUB'});
+      const flow = cumulativeAmounts(rows,'cash_flow');
+      panel.append(renderReceiptsChart(flow,YEARS.length-1,'Накопленный денежный поток X5 · базовый сценарий, 15 рынков'));
+    }
+    if (section.chart) panel.append(renderTrend(section.chart));
     if (section.points) {
       const grid = el('div','story-cards story-details-grid');
       for (const [label,description] of section.points) {
@@ -3629,6 +3680,7 @@ mapStyle();
       }
       panel.append(grid);
     }
+    if (section.reference) panel.append(paragraph(section.reference,'story-source'));
     return panel;
   }
 
@@ -3647,8 +3699,8 @@ mapStyle();
       for (const country of data.countries) {
         if (launchYear(country) <= year) marketAppearance.set(country.iso3,null);
       }
-      setView(INITIAL_VIEW,1);
       renderState();
+      moveTo(INITIAL_VIEW,1);
       return;
     }
     changeYear(2027);
@@ -3674,7 +3726,7 @@ mapStyle();
     layer.style.setProperty('--story-progress',`${100*(current+1)/screens.length}%`);
     previous.disabled = current === 0;
     next.textContent = current === screens.length - 1 ? 'Открыть глобус' : 'Далее';
-    layer.querySelector('.story-keyhint').textContent = extra ? 'Прокрутка — подробнее · Стрелки или пробел — по слайдам' : 'Пробел или стрелки';
+    pageToggle.hidden = !extra;
     scene.replaceChildren(renderContent(item));
     revealObserver?.disconnect();
     details.replaceChildren();
@@ -3690,6 +3742,7 @@ mapStyle();
       }
     }
     scrollArea.scrollTop = 0;
+    updatePageToggle();
     arrangeGuide(item.view);
     if (item.view) guideMap(item.view);
     if (item.view === 'summary') {
@@ -3697,6 +3750,19 @@ mapStyle();
       financeContent.querySelector('.receipts-line')?.setAttribute('pathLength','1');
     }
     scene.querySelector('#story-title').focus({preventScroll:true});
+  }
+
+  function updatePageToggle() {
+    const onDetails = details.getBoundingClientRect().top - scrollArea.getBoundingClientRect().top <= scrollArea.clientHeight * 0.35;
+    pageArrow.textContent = onDetails ? '↑' : '↓';
+    pageLabel.textContent = onDetails ? 'К началу' : 'Подробнее';
+  }
+
+  function scrollPage(toDetails) {
+    scrollArea.scrollTo({
+      top: toDetails ? details.getBoundingClientRect().top - scrollArea.getBoundingClientRect().top + scrollArea.scrollTop : 0,
+      behavior: reducedMotion.matches ? 'auto' : 'smooth',
+    });
   }
 
   function arrangeGuide(view) {
@@ -3750,13 +3816,19 @@ mapStyle();
   skip.addEventListener('click', finish);
   next.addEventListener('click', () => navigate(1));
   previous.addEventListener('click', () => navigate(-1));
+  pageToggle.addEventListener('click', () => scrollPage(pageArrow.textContent === '↓'));
+  scrollArea.addEventListener('scroll', updatePageToggle, {passive:true});
   document.addEventListener('keydown', event => {
-    if (!playing || event.ctrlKey || event.altKey || event.metaKey ||
-        !['Escape','ArrowLeft','ArrowRight',' '].includes(event.key)) return;
+    if (!playing || event.ctrlKey || event.altKey || event.metaKey) return;
+    const vertical = ['ArrowUp','ArrowDown'].includes(event.key);
+    if (vertical && details.hidden) return;
+    if (!vertical && !['Escape','ArrowLeft','ArrowRight',' '].includes(event.key)) return;
+    if (event.key === ' ' && event.target === pageToggle) return;
     event.preventDefault();
     event.stopPropagation();
     if (event.repeat) return;
     if (event.key === 'Escape') finish();
+    else if (vertical) scrollPage(event.key === 'ArrowDown');
     else navigate(event.key === 'ArrowLeft' ? -1 : 1);
   },true);
   start();
