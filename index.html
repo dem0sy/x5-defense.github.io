@@ -956,10 +956,8 @@ THIS SOFTWARE.
 .story-finance-panel .program-overview{grid-template-columns:1fr;margin-bottom:15px;gap:12px}
 .story-finance-panel .program-table th,.story-finance-panel .program-table td{padding:6px}
 .story-finance-panel .receipts-chart svg{max-height:100px}
-.story-finance-panel .receipts-line{stroke-dasharray:1;stroke-dashoffset:0;animation:story-line .65s .54s ease both}
 #defense-story[data-view="summary"] .marker{transition:none}
 #defense-story[data-view="summary"] .marker.is-entering{--alpha:1}
-@keyframes story-line{from{stroke-dashoffset:1}}
 #story-replay{position:fixed;z-index:9;right:24px;bottom:15px;background:#075534;color:white;border-color:#075534;box-shadow:0 3px 12px #163c3730}
 @media(max-width:760px){
   #defense-story[data-kind="guide"] .story-content{display:block}
@@ -993,7 +991,7 @@ THIS SOFTWARE.
   .story-benchmark-panel{grid-template-columns:minmax(0,1fr)}
   .story-benchmark-legend{grid-template-columns:repeat(auto-fit,minmax(110px,1fr));font-size:13px}
 }
-@media(prefers-reduced-motion:reduce){.story-slide,.story-bar-fill,.story-column-fill,.story-finance-panel .receipts-line{animation:none}.story-nav::before,.story-extra>*{transition:none}}
+@media(prefers-reduced-motion:reduce){.story-slide,.story-bar-fill,.story-column-fill{animation:none}.story-nav::before,.story-extra>*{transition:none}}
 
 @media(min-width:1000px){
   #defense-story[data-kind="team"] .story-lead{max-width:none;white-space:nowrap}
@@ -1099,7 +1097,9 @@ THIS SOFTWARE.
 #defense-story[data-kind="cover"] .story-project-summary .story-metric{color:#fff}
 .story-project-summary,.story-process{width:100%;margin-inline:auto}
 .story-project-summary .story-metric{justify-content:center;container-type:inline-size}
-#defense-story[data-kind="cover"] .story-project-summary .story-metric dd{white-space:nowrap;font-size:clamp(18px,14cqw,49px)}
+#defense-story[data-kind="cover"] .story-project-summary .story-metric{flex-direction:column;justify-content:center}
+#defense-story[data-kind="cover"] .story-project-summary .story-summary-value{order:-1;white-space:nowrap;font-size:clamp(18px,14cqw,49px)}
+#defense-story[data-kind="cover"] .story-project-summary .story-summary-definition{font-size:clamp(13px,1vw,16px);font-weight:550;letter-spacing:normal;line-height:1.35;white-space:normal}
 .story-project-summary .story-card p{max-width:38ch}
 #defense-story[data-kind="trends"] #story-scene .story-column-track{width:min(68%,240px)}
 .story-hypothesis-grid .story-trend{margin:0}
@@ -2518,7 +2518,7 @@ function renderReceiptsChart(series, end, title = 'Накопленные пос
   chart.append(graphic('line',{x1:x(0),x2:x(YEARS.length-1),y1:y(0),y2:y(0),class:'receipts-baseline'}));
   chart.append(graphic('path',{d:line(visible),class:'receipts-line'}));
   visible.forEach((value,index) => {
-    if (value != null) chart.append(graphic('circle',{cx:x(index),cy:y(value),r:index===end ? 4.5 : 3.5,class:'receipts-point'}));
+    if (value != null) chart.append(graphic('circle',{cx:x(index),cy:y(value),r:index===end ? 4.5 : 3.5,class:'receipts-point','data-year':YEARS[index]}));
   });
   const labels = el('ol','receipts-years');
   labels.setAttribute('aria-hidden','true');
@@ -2544,9 +2544,9 @@ byId('program-open').addEventListener('click', () => {
   programDialog.showModal();
 });
 
-function renderProgramFinance() {
+function renderProgramFinance(reportYear = year) {
   programScenario.value = scenario;
-  programYear.value = year;
+  programYear.value = reportYear;
   const target = byId('program-finance');
   const annual = new Map((data.programSummary ?? []).filter(row => row.scenario === scenario)
     .map(row => [row.year,{...row,currency:'RUB'}]));
@@ -2555,9 +2555,9 @@ function renderProgramFinance() {
     return;
   }
   const rows = YEARS.map(value => annual.get(value));
-  const end = YEARS.indexOf(year);
+  const end = YEARS.indexOf(reportYear);
   const accumulated = new Map(PROGRAM_METRICS.map(([key]) => [key,cumulativeAmounts(rows,key)]));
-  const totals = programTable('Показатели проекта', ['Показатель', `За ${year} год`, `С начала проекта · ${YEARS[0]}–${year}`],
+  const totals = programTable('Показатели проекта', ['Показатель', `За ${reportYear} год`, `С начала проекта · ${YEARS[0]}–${reportYear}`],
     PROGRAM_METRICS.map(([key,,label]) => [label, rows[end]?.[key],accumulated.get(key)[end]]));
   const details = programTable('Показатели по годам', ['Год',...PROGRAM_METRICS.map(([, ,label]) => label)],
     rows.map((row,index) => [YEARS[index],...PROGRAM_METRICS.map(([key]) => row?.[key])]),end);
@@ -3677,7 +3677,7 @@ mapStyle();
     {chapter:'Демонстрация MVP',kind:'guide',title:'От страны к отдельной точке',subtitle:'Открываем карточку одного из кандидатов.',
       guide:'В карточке видно расположение и модельную экономику точки за первые 12 месяцев и за зрелый год.',view:'location'},
     {chapter:'Демонстрация MVP',kind:'guide',title:'2031 · масштаб программы',subtitle:'Переходим к концу горизонта.',
-      guide:'1 226 магазинов по плану · 235 адресов-кандидатов на карте.',view:'summary'},
+      guide:'К 2031 году · 1 226 магазинов по плану и 235 адресов-кандидатов на карте.',view:'summary'},
   ];
 
   const additionalSections = {
@@ -3695,7 +3695,7 @@ mapStyle();
     ]},
     'Выбор рынков':{title:'Три волны на глобусе',waveGlobe:true},
     'Итоговое предложение':{title:'Как росли международные сети',benchmarks:true},
-    'Экономика':{title:'Тест чувствительности по масштабу',lead:'Для теста NPV поступления снижены на 15%, выплаты увеличены на 15%.',cashFlow:true},
+    'Экономика':{title:'Тест чувствительности по масштабу',lead:'График показывает поток по выбранному варианту. В тесте NPV поступления снижены на 15%, выплаты увеличены на 15%.',cashFlow:true},
   };
 
   const baseProgram = YEARS.map(year => data.programSummary?.find(row => row.scenario === 'base' && row.year === year))
@@ -3707,6 +3707,7 @@ mapStyle();
     [-671.663049698,-1591.767349840,-707.821727213,1486.356226478,4472.026753898],
     [-671.663049698,-1591.767349840,-370.286077339,1601.894878711,4324.680391756],
   ].map(series => series.map(millions => Math.round(millions*1e6)));
+  const portfolioNames = ['Полная программа','Первые две волны','Пять целевых рынков и Малайзия'];
   const portfolioDomain = d3.extent([0,...portfolioFlows.flat()]);
 
   // Опубликованные вехи с трёх графиков MVP V1. Абсцисса — годы с начала наблюдения.
@@ -3739,6 +3740,7 @@ mapStyle();
   let requestedPage = null;
   let chartStep;
   let countryExpanded = false;
+  let summaryFrame = null;
   let returnAnimation;
   const revealObserver = typeof IntersectionObserver === 'function'
     ? new IntersectionObserver(entries => {
@@ -3989,17 +3991,20 @@ mapStyle();
   }
 
   function renderProjectSummary() {
-    const metrics = [['net_receipts','Поступления X5 после налогов'],['payments','Выплаты X5'],['cash_flow','Чистый денежный поток X5']];
+    const metrics = [
+      ['net_receipts','Поступления после налогов','Сколько денег получит X5 после налогов, до выплат по проекту.'],
+      ['payments','Выплаты X5','Сколько денег X5 направит на проект, включая вложения и финансирование запасов.'],
+      ['cash_flow','Чистый денежный поток','Сколько денег останется у X5 после выплат по проекту.'],
+      [null,'Прибыль после налогов','Доходы минус расходы и налоги по начислению. Финансирование запасов сюда не входит.'],
+    ];
     const row = el('dl','story-stats');
-    for (const [field,label] of metrics) {
-      const total = cumulativeAmounts(baseProgram,field).at(-1);
+    for (const [field,label,description] of metrics) {
+      const total = field ? formatRubles(cumulativeAmounts(baseProgram,field).at(-1)) : '5,22 млрд ₽';
       const card = el('div','story-metric');
-      card.append(el('dt','',label),el('dd','',formatRubles(total)));
+      const value = el('dd','story-summary-value',total);
+      card.append(el('dt','',label),value,el('dd','story-summary-definition',description));
       row.append(card);
     }
-    const profit = el('div','story-metric');
-    profit.append(el('dt','','Прибыль X5 после налогов'),el('dd','','5,22 млрд ₽'));
-    row.append(profit);
     return row;
   }
 
@@ -4066,7 +4071,7 @@ mapStyle();
       chartStep.index = index;
       const name = tableData.rows[index][0];
       chart.replaceChildren(renderReceiptsChart(portfolioFlows[index],YEARS.length-1,
-        `Накопленный денежный поток X5 · базовый сценарий, ${name}`,portfolioDomain));
+        `Накопленный денежный поток X5 · ${portfolioNames[index]} (${name})`,portfolioDomain));
       controls.forEach((control,position) => control.setAttribute('aria-pressed',position === index));
     }
     const table = renderComparison(tableData,chart.id,select);
@@ -4121,21 +4126,12 @@ mapStyle();
     stopRotation();
     if (activeCity || nativeMap) leaveCity(true);
     scenario = 'base';
-    waves.clear();
-    for (const wave of WAVES) waves.add(wave.id);
     if (view === 'summary') {
-      stopPlayback();
-      stopGlobeMove();
-      playbackElapsed = 0;
-      year = 2031;
-      selected = null;
-      for (const country of data.countries) {
-        if (launchYear(country) <= year) marketAppearance.set(country.iso3,null);
-      }
-      renderState();
-      moveTo(INITIAL_VIEW,1);
+      animateSummary();
       return;
     }
+    waves.clear();
+    for (const wave of WAVES) waves.add(wave.id);
     changeYear(2027);
     if (view === 'location') {
       const location = eligibleLocations.find(item => item.iso3 === 'KAZ');
@@ -4147,6 +4143,94 @@ mapStyle();
       selectCountry('KAZ');
       moveTo([67,47],1.45);
     }
+  }
+
+  function setSummaryYear(value) {
+    year = value;
+    waves.clear();
+    for (const country of data.countries) {
+      if (launchYear(country) <= year) waves.add(country.wave);
+    }
+    renderState();
+  }
+
+  function cancelSummaryAnimation() {
+    if (summaryFrame !== null) cancelAnimationFrame(summaryFrame);
+    summaryFrame = null;
+  }
+
+  function animateSummary() {
+    stopPlayback();
+    stopGlobeMove();
+    playbackElapsed = 0;
+    selected = null;
+    const finalYear = YEARS.at(-1);
+    renderProgramFinance(finalYear);
+    const chart = financeContent.querySelector('.receipts-chart');
+    const line = chart?.querySelector('.receipts-line');
+    const headingValue = chart?.querySelector('strong');
+    const chartYears = [...(chart?.querySelectorAll('.receipts-years li') ?? [])];
+    const points = new Map([...(chart?.querySelectorAll('.receipts-point') ?? [])]
+      .map(point => [Number(point.dataset.year),point]));
+    const rows = YEARS.map(value => data.programSummary?.find(row => row.scenario === scenario && row.year === value))
+      .map(row => row && {...row,currency:'RUB'});
+    const values = cumulativeAmounts(rows,'cash_flow');
+    const lengths = [0];
+    for (let index = 1; index < YEARS.length; index += 1) {
+      const start = points.get(YEARS[index-1]);
+      const end = points.get(YEARS[index]);
+      const length = start && end ? Math.hypot(end.cx.baseVal.value-start.cx.baseVal.value,
+        end.cy.baseVal.value-start.cy.baseVal.value) : 0;
+      lengths.push(lengths[index-1]+length);
+    }
+
+    if (reducedMotion.matches) {
+      setSummaryYear(finalYear);
+      setView(INITIAL_VIEW,1);
+      return;
+    }
+
+    setSummaryYear(YEARS[0]);
+    for (const [iso] of marketAppearance) marketAppearance.set(iso,null);
+    const totalLength = lengths.at(-1);
+    if (line && totalLength) line.style.strokeDasharray = totalLength;
+    const startZoom = Math.max(zoom,1.7);
+    const route = d3.geoInterpolate(center,INITIAL_VIEW);
+    const hold = 350;
+    const interval = 640;
+    const last = YEARS.length-1;
+
+    function updateChart(index,fraction) {
+      if (line && totalLength) {
+        const drawn = lengths[index]+((lengths[index+1] ?? totalLength)-lengths[index])*fraction;
+        line.style.strokeDashoffset = totalLength-drawn;
+      }
+    }
+
+    function revealYear(index) {
+      points.forEach((point,value) => {point.style.opacity = value <= YEARS[index] ? '1' : '0';});
+      chartYears.forEach((label,position) => label.classList.toggle('is-current',position === index));
+      if (headingValue) headingValue.textContent = formatRubles(values[index]);
+    }
+
+    updateChart(0,0);
+    revealYear(0);
+    const begin = performance.now();
+
+    function frame(time) {
+      const step = reducedMotion.matches ? last : clamp((time-begin-hold)/interval,0,last);
+      const index = Math.floor(step);
+      if (year !== YEARS[index]) {
+        setSummaryYear(YEARS[index]);
+        revealYear(index);
+      }
+      const eased = d3.easeCubicInOut(step/last);
+      setView(route(eased),startZoom+(1-startZoom)*eased);
+      updateChart(index,step-index);
+      summaryFrame = index < last ? requestAnimationFrame(frame) : null;
+    }
+    setView(center,startZoom);
+    summaryFrame = requestAnimationFrame(frame);
   }
 
   function arrangeCountryDetails() {
@@ -4167,6 +4251,7 @@ mapStyle();
   }
 
   function showScreen(openDetails = false) {
+    cancelSummaryAnimation();
     const item = screens[current];
     const extra = additionalSections[item.chapter];
     countryExpanded = item.view === 'country' && openDetails;
@@ -4203,10 +4288,6 @@ mapStyle();
     updatePageToggle();
     if (item.view) guideMap(item.view);
     if (item.view === 'country') arrangeCountryDetails();
-    if (item.view === 'summary') {
-      renderProgramFinance();
-      financeContent.querySelector('.receipts-line')?.setAttribute('pathLength','1');
-    }
     if (item.view) {
       mapStyle();
       paintGlobeFrame();
@@ -4259,6 +4340,12 @@ mapStyle();
   }
 
   function finish() {
+    const leavingSummary = layer.dataset.view === 'summary';
+    cancelSummaryAnimation();
+    if (leavingSummary && year !== YEARS.at(-1)) {
+      setSummaryYear(YEARS.at(-1));
+      setView(INITIAL_VIEW,1);
+    }
     const previousPanel = layer.dataset.view === 'summary' ? financePanel : detailPanel;
     const previousWidth = layer.dataset.view ? previousPanel.getBoundingClientRect().width : 0;
     playing = false;
