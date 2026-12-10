@@ -995,6 +995,102 @@ THIS SOFTWARE.
 }
 @media(prefers-reduced-motion:reduce){.story-slide,.story-bar-fill,.story-column-fill,.story-finance-panel .receipts-line{animation:none}.story-nav::before,.story-extra>*{transition:none}}
 
+@media(min-width:1000px){
+  #defense-story[data-kind="team"] .story-lead{max-width:none;white-space:nowrap}
+}
+#defense-story[data-kind="rice"] .story-bars,
+#defense-story[data-kind="survey"] .story-bars{max-width:none;margin-block:clamp(12px,2.4vh,24px)}
+#defense-story[data-kind="rice"] .story-bars li,
+#defense-story[data-kind="survey"] .story-bars li{min-height:clamp(40px,6.45vh,64px);padding-inline:20px;border-radius:13px;font-size:clamp(16px,1.8vw,22px)}
+#defense-story[data-kind="risks"] .story-cards{margin-top:clamp(17px,4vh,38px)}
+#defense-story[data-kind="risks"] .story-card{padding:clamp(18px,3vw,34px)}
+#defense-story[data-kind="risks"] .story-card p{font-size:clamp(16px,1.6vw,23px)}
+.story-trend{max-width:none}
+.story-columns{grid-template-columns:repeat(var(--columns),minmax(0,1fr))}
+#story-details .story-column-track{height:clamp(100px,21vh,215px);width:min(69%,132px)}
+#defense-story[data-kind="trends"] #story-scene .story-trend{margin-block:8px 10px}
+#defense-story[data-kind="trends"] #story-scene .story-column-track{height:clamp(50px,9vh,95px)}
+#defense-story[data-kind="trends"] .story-slide .story-cards{grid-template-columns:repeat(4,minmax(0,1fr))}
+.story-annual{padding:14px 0 0;border-top:1px solid var(--story-line)}
+.story-annual h2{font-size:clamp(19px,2vw,26px);margin-bottom:8px}
+.story-annual-values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.story-annual-values>div{background:var(--story-surface);border-radius:16px;padding:9px 14px;display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:4px 8px}
+.story-annual-values dt{grid-column:1/-1;color:#484d53;font-size:13px}
+.story-annual-values dd{font-size:clamp(17px,2.1vw,27px);font-weight:800;letter-spacing:-.03em}
+.story-annual-values span{color:var(--story-green);font-weight:750}
+.story-sensitivity{display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);gap:18px}
+.story-sensitivity>*{background:white;border:1px solid var(--story-line);border-radius:20px}
+.story-sensitivity .receipts-chart{margin:0;max-width:none;padding:17px}
+.story-sensitivity .receipts-chart figcaption{font-size:clamp(14px,1.6vw,23px);padding:0}
+.story-sensitivity .receipts-chart svg{max-height:none;overflow:visible;margin:12px 0 5px}
+.story-sensitivity .story-table{margin:0;height:100%}
+.story-sensitivity .story-table :is(th,td){white-space:normal;font-size:clamp(12px,1.3vw,19px);line-height:1.24}
+.story-sensitivity .story-table thead th{border-top:0}
+.story-wave-globe{margin:0;background:#fff;border:1px solid var(--story-line);border-radius:24px;padding:8px 8px 12px}
+.story-wave-globe svg{display:block;width:100%;height:auto;max-height:min(60vh,560px)}
+.story-wave-globe svg text{font:700 14px Manrope,system-ui,sans-serif;fill:var(--story-ink)}
+.story-wave-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;font-size:15px;font-weight:750}
+@media(min-width:1000px){
+  #story-map-slot .workspace{grid-template-columns:minmax(0,1fr) minmax(0,59%);transition:grid-template-columns .55s cubic-bezier(.22,.74,.3,1)}
+  #story-map-slot .workspace.story-with-summary{grid-template-columns:minmax(0,1fr) minmax(0,51%)}
+  #story-map-slot .workspace.story-guide-opening{grid-template-columns:minmax(0,1fr) minmax(0,28%)}
+  #story-map-slot .timeline{--timeline-height:54px;padding-inline:clamp(5px,1vw,13px)}
+  #story-map-slot .timeline .year-button{min-width:0;padding-inline:5px}
+  .story-country-grid{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:12px}
+}
+#story-map-slot .detail{--detail-padding:14px;min-height:0;overflow:auto;line-height:1.28}
+#story-map-slot .detail-heading{padding-block:12px;margin-bottom:8px}
+#story-map-slot .detail .sub{margin-block:4px 7px}
+#story-map-slot .market-identity,#story-map-slot .market-indicators>div{padding:8px 10px;margin:0}
+#story-map-slot .market-identity dt:not(:first-child){margin-top:2px}
+#story-map-slot .market-chart{margin:0}
+#story-map-slot .market-bar{grid-template-rows:17px clamp(27px,6vh,55px) auto}
+#story-map-slot .market-finance th,#story-map-slot .market-finance td{padding:5px 3px}
+#story-map-slot .detail,#story-map-slot .story-finance-panel{box-shadow:inset 0 0 0 2px #16804a,0 0 0 3px #16804a1d}
+#defense-story[data-view="country"] .market-indicators,
+#defense-story[data-view="location"] .finance-head{outline:2px solid #16804a;outline-offset:3px;border-radius:8px;animation:story-guide-focus .65s .22s both}
+@keyframes story-guide-focus{from{outline-color:transparent;outline-offset:10px}}
+@media(max-width:999px){
+  #defense-story[data-kind="trends"] .story-slide .story-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .story-sensitivity{grid-template-columns:minmax(0,1fr)}
+  .story-sensitivity .receipts-chart svg{max-height:185px}
+}
+@media(max-width:600px){
+  .story-annual-values{grid-template-columns:1fr}
+  .story-wave-globe{padding-inline:0}
+}
+@media(prefers-reduced-motion:reduce){
+  #story-map-slot .workspace{transition:none}
+  #defense-story[data-view] :is(.market-indicators,.finance-head){animation:none}
+}
+#defense-story[data-view="country"] .detail-heading{position:relative;padding-right:98px}
+#defense-story[data-view="country"] .detail-heading .wave-line{position:absolute;top:15px;right:13px;margin:0}
+.story-country-column{min-width:0;display:grid;align-content:start;gap:10px}
+.story-country-column .market-identity dd{font-size:clamp(12px,1vw,15px)}
+.story-country-column .market-identity dt,.story-country-column .market-indicators dt{font-size:12px}
+.story-country-column .market-indicators dd{font-size:20px}
+.story-country-column .market-finance{line-height:1.15}
+.story-country-column .market-finance caption{margin-bottom:4px}
+.story-country-column .receipts-chart{margin:0;padding:7px 0}
+.story-country-column .receipts-chart svg{max-height:58px}
+#defense-story[data-view="country"] .market-addresses{margin-top:8px}
+@media(min-width:1000px){
+  .story-sensitivity{min-height:clamp(290px,49vh,465px)}
+  .story-sensitivity .receipts-chart{display:flex;flex-direction:column;justify-content:center}
+}
+@media(max-height:800px){
+  #defense-story[data-kind="trends"] .story-slide .story-cards{margin-bottom:9px}
+  #defense-story[data-kind="trends"] .story-slide .story-card p{line-height:1.28}
+  #defense-story[data-kind="trends"] .story-slide .story-card h2{font-size:clamp(16px,1.7vw,21px)}
+  #defense-story[data-kind="trends"] #story-scene .story-trend{padding-block:8px}
+  #defense-story[data-kind="trends"] #story-scene .story-column-track{height:45px}
+  #defense-story[data-kind="trends"] #story-scene .story-trend .story-source{margin-top:4px}
+  #story-map-slot .story-country-column{gap:7px}
+  #story-map-slot .story-country-column .market-finance :is(th,td){padding:3px}
+  #story-map-slot .story-country-column .market-finance caption,#story-map-slot .story-country-column .market-chart figcaption{font-size:15px}
+  #story-map-slot .story-country-column .receipts-chart svg{max-height:49px}
+}
+
 </style>
 </head>
 <body>
@@ -3433,7 +3529,7 @@ mapStyle();
     <button id="story-back" type="button">Назад</button>
     <span id="story-index" aria-live="polite"></span>
     <button id="story-page-toggle" type="button" aria-controls="story-details" hidden><span aria-hidden="true">↓</span><span class="story-page-label">Подробнее</span></button>
-    <span class="story-keyhint">← / → или пробел — по слайдам</span>
+    <span class="story-keyhint">← / → — по разделам и слайдам</span>
     <button id="story-next" type="button">Далее</button>
   </footer>
 </section>
@@ -3475,23 +3571,23 @@ mapStyle();
   const screens = [
     {chapter:'Итоговая защита',kind:'cover',title:'Международная экспансия «Пятёрочки»',subtitle:'От исследования X5 и проверки спроса до экономики по сценариям и интерактивного глобуса.',
       stats:[['2027–2031','горизонт программы'],['15','рынков в полной модели'],['3','волны экспансии']]},
-    {chapter:'Команда',title:'Пять участников проекта',subtitle:'Исследование → выбор инициативы → проверка → экономика и внедрение → демонстрация.',
+    {chapter:'Команда',kind:'team',title:'Пять участников проекта',subtitle:'Исследование → выбор инициативы → проверка → экономика и внедрение → демонстрация.',
       cards:[['Айвар','Диагностика, выбор области и общая история.'],['Серёга','Приоритизация инициатив и сравнение рынков.'],['Аня','Проверка гипотез и выводы опроса.'],['Тимофей','Риски, экономика и план внедрения.'],['Илья','Создал интерактивный глобус, оформлял презентации и другие визуальные материалы проекта, координировал работу команды.']]},
-    {chapter:'Диагностика',title:'Где «Пятёрочке» искать рост?',subtitle:'Первый блок связал глобальные тренды с решениями, на которые розничная сеть может влиять.',
+    {chapter:'Диагностика',kind:'trends',chart:{title:'Доля населения России в возрасте 65+',data:[['1990',10],['2025',17.8],['2050',23.8,true]],unit:'%',max:27,source:'Итоговая презентация по трендам · демография · 2050 — средний сценарий ООН'},title:'Где «Пятёрочке» искать рост?',subtitle:'Первый блок связал глобальные тренды с решениями, на которые розничная сеть может влиять.',
       cards:[['Демография','Возраст и состав домохозяйств влияют на размер корзины и формат покупки.'],['Автоматизация','Технологии меняют стоимость повторяющихся процессов в магазинах и на складах.'],['Торговля и поставки','Торговые связи влияют на доступность поставщиков и стоимость выхода на соседние рынки.'],['Климат','Жара и погодные сбои влияют на холодовую цепь, списания и энергозатраты.']],
       takeaway:'После обратной связи связали каждый тренд с конкретной бизнес-гипотезой.',source:'Блок 1 · доработанное исследование трендов'},
+    {chapter:'Выбор инициативы',kind:'rice',title:'Франшиза лидирует в предварительной оценке RICE',subtitle:'Сравнили четыре способа выхода по охвату, влиянию, уверенности и трудозатратам.',
+      bars:[['Франшиза',120000,'120 000'],['Покупка местной сети',80000,'80 000'],['B2B-поставки СТМ',68000,'68 000'],['Пилот двух магазинов',12000,'12 000']],
+      takeaway:'Местный партнёр помогает адаптировать формат и организовать закупки. Экономику выбранного способа проверяем отдельно.',source:'Data Dump · 05_RICE_А3 · оценки команды'},
     {chapter:'Выбор области',title:'Первую гипотезу о рынке пришлось пересмотреть',subtitle:'После сравнения автоматизации и международного роста мы предварительно наметили Алматы и Бишкек. Сравнения с другими рынками на тот момент ещё не было.',
       stats:[['+7,5%','реальный рост розницы Казахстана в 2025 году'],['20,5 млн','жителей Казахстана на 1 января 2026 года']],
       cards:[['Что показали цифры','Казахстан выглядел перспективным по масштабу и динамике розницы.'],['Что мы упустили','Данные по одной стране не обосновывали выбор городов и очередность выхода.']],
       takeaway:'Отказались от первого выбора городов как основы плана и вернулись к сравнению рынков.',source:'ДЗ 2.1 · выбор области · БНС Казахстана, 2025–2026'},
-    {chapter:'Выбор инициативы',kind:'rice',title:'Франшиза лидирует в предварительной оценке RICE',subtitle:'Сравнили четыре способа выхода по охвату, влиянию, уверенности и трудозатратам.',
-      bars:[['Франшиза',120000,'120 000'],['Покупка местной сети',80000,'80 000'],['B2B-поставки СТМ',68000,'68 000'],['Пилот двух магазинов',12000,'12 000']],
-      takeaway:'Местный партнёр помогает адаптировать формат и организовать закупки. Экономику выбранного способа проверяем отдельно.',source:'Data Dump · 05_RICE_А3 · оценки команды'},
     {chapter:'Выбор рынков',kind:'markets',title:'Расширили поиск и заново отобрали рынки',subtitle:'Сравнили страны по единым критериям. Казахстан и Кыргызстан вошли в первую волну нового плана. Конкретные районы и адреса ещё предстоит проверить.',
       funnel:[['195','стран в базе'],['86','стран с данными для оценки'],['15','рынков в полной программе']],
       cards:[['1 · Пилоты','Казахстан и Кыргызстан. Проверка спроса, поставок и экономики магазина.'],['2 · Расширение','Шесть рынков в исходной модели. Очерёдность зависит от результатов пилота и готовности операторов.'],['3 · Сложные рынки','Семь рынков в исходной модели. Рассматриваются при отдельной оценке условий входа.']],
       takeaway:'Веса отбора: спрос, рост и конкуренция — по 25%, отношения с РФ — 15%, логистика — 10%.',source:'Предзащита · методика отбора рынков'},
-    {chapter:'Проверка спроса',title:'Близость, цена и свежесть формируют предложение',subtitle:'17 ответов из онлайн-опроса. По указанным городам трое участников из Кыргызстана.',
+    {chapter:'Проверка спроса',kind:'survey',title:'Близость, цена и свежесть формируют предложение',subtitle:'17 ответов из онлайн-опроса. По указанным городам трое участников из Кыргызстана.',
       barScale:17,
       stats:[['14 из 17','попробовали бы магазин рядом с домом'],['14 из 17','ходили бы еженедельно при удачной первой покупке']],
       bars:[['Цена',13,'13 из 17'],['Близость',12,'12 из 17'],['Свежесть',10,'10 из 17'],['Отмечали отсутствие нужных товаров',9,'9 из 17']],
@@ -3500,17 +3596,17 @@ mapStyle();
       cards:[['Покупатель','Доступная корзина, свежие продукты и наличие ходовых товаров в пешей доступности.'],['Местный оператор','Помещения, персонал, заказы, поставки и ежедневная работа магазинов.'],['X5','Бренд, стандарты качества, обучение и технологии. Поступления от роялти, взносов и торговой маржи.']],
       stats:[['2% вместо 4%','тестовая ставка роялти первые 6 месяцев продаж страны'],['+6 месяцев','до зрелости для 25% новых точек пилотных рынков']],
       source:'Data Dump ДЗ 3.2 · паспорт инициативы · финмодель, режим 3'},
-    {chapter:'Риски',title:'Три условия, от которых зависит расширение',subtitle:'До следующей волны нужно проверить спрос, возможность финансирования и готовность к открытиям.',
-      cards:[['Спрос','Ориентиры модели — около 592 чеков в день в Казахстане и 523 в Кыргызстане при модельной корзине. Проверяем фактический чек и повторные покупки.'],['Финансирование','Расчётный дефицит X5 по остаткам на конец года достигает 1,59 млрд ₽. Нужны помесячный платёжный план и подтверждение капитала операторов.'],['Готовность открытий','Подтверждаем площадь и доступность помещения, условия аренды, разрешения и маршрут поставки.']],
-      takeaway:'Статус адреса на карте — кандидат для проверки.',source:'X5-Risks · Решение и реестр рисков'},
+    {chapter:'Риски',kind:'risks',title:'Три условия, от которых зависит расширение',subtitle:'До следующей волны нужно проверить спрос, возможность финансирования и готовность к открытиям.',
+      cards:[['Спрос','Ориентир модели — 592 чека в день в Казахстане и 523 в Кыргызстане. Сверяем фактический чек и повторные покупки.'],['Финансирование','Расчётный дефицит X5 на конец года достигает 1,59 млрд ₽. Подтверждаем капитал оператора и составляем помесячный платёжный календарь.'],['Готовность открытий','Проверяем площадь, доступность и условия аренды, разрешения и маршрут поставки.']]},
     {chapter:'Экономика',kind:'finance',title:'Прибыль X5 зависит от сценария и масштаба',subtitle:'Прибыль X5 после налогов за 2027–2031 годы · полный вариант на 15 рынков.',
       stats:[['+5,22 млрд ₽','базовый сценарий',5.22],['+12,76 млрд ₽','оптимистичный сценарий',12.76],['−3,01 млрд ₽','стрессовый сценарий',-3.01]],
-      table:{headers:['Вариант','Точек к 2031','NPV в базе','NPV в тесте'],rows:[['15 рынков','1 226','+1 369 млн ₽','−171 млн ₽'],['8 рынков','945','+1 745 млн ₽','+400 млн ₽'],['6 рынков · условная рекомендация','780','+1 721 млн ₽','+486 млн ₽']]},
+      financialSummary:'annualProfit',
+      table:{headers:['Вариант','Точек к 2031','NPV в базе','NPV в тесте'],rows:[['15 рынков','1 226','+1 369 млн ₽','−171 млн ₽'],['8 рынков','945','+1 745 млн ₽','+400 млн ₽'],['6 рынков','780','+1 721 млн ₽','+486 млн ₽']]},
       takeaway:'Вариант на шесть рынков — пять целевых стран и Малайзия при подтверждении партнёра.',source:'Финмодель ДЗ 3.2 · X5-Strategy, «Сравнение»'},
     {chapter:'Внедрение',kind:'implementation',title:'Как запускаем и когда расширяемся',subtitle:'Три волны по календарю финмодели. Следующие запуски зависят от результатов проверок.',
       cards:[['2027 · Пилоты','Казахстан — июль, Кыргызстан — октябрь. Директор по франшизе. Команда запуска из 5–7 человек, ИТ-интеграторы и юристы.'],['2028–2029 · Расширение','Старт в Узбекистане в июле 2028. Региональный директор. Менеджеры по партнёрам, локализация ИТ и аудит.'],['2030–2031 · Сложные рынки','Первый старт в календаре — июль 2030. Вице-президент по глобальному развитию. Команда сделок и совместных предприятий, адаптация под местные рынки.']],
-      checks:[['Переход 1 → 2','Трафик пилотов ≥90% плана, EBITDA оператора >0 и подтверждённое финансирование. Ориентир безубыточности нового магазина с РЦ и офисом — 592 чека в день в Казахстане и 523 в Кыргызстане.'],['Переход 2 → 3','Проверяем темп открытий, долю логистики и закупок в выручке и покрытие расходов международной дирекции роялти и взносами второй волны. Срез на конец 2028 — 115 магазинов по плану в двух пилотных странах.']],
-      takeaway:'Если критерии не выполнены, ставим следующий запуск на паузу, продлеваем проверку на 6–12 месяцев и пересматриваем локации, поставки или условия с партнёром.',source:'План внедрения · финмодель ДЗ 3.2, календарь и чувствительность'},
+      checks:[['Переход 1 → 2','Трафик пилотов ≥90% плана, EBITDA оператора >0, финансирование подтверждено.'],['Переход 2 → 3','Сверяем темп открытий и долю логистики и закупок в выручке. Роялти и взносы второй волны должны покрывать расходы дирекции.']],
+      takeaway:'План на конец 2028 года — 115 магазинов в пилотных странах: 96 в Казахстане и 19 в Кыргызстане. Если критерии не выполнены, продлеваем проверку на 6–12 месяцев.',source:'План внедрения · финмодель ДЗ 3.2'},
     {chapter:'Демонстрация MVP',kind:'guide',title:'2027 · первая волна',subtitle:'Начинаем с пилотного Казахстана.',
       guide:'Карточка страны показывает план открытий, график роста и экономику рынка. Карта и карточка используют выбранный год и сценарий.',view:'country'},
     {chapter:'Демонстрация MVP',kind:'guide',title:'От страны к отдельной точке',subtitle:'Открываем карточку одного из кандидатов.',
@@ -3519,20 +3615,19 @@ mapStyle();
       guide:'1 226 магазинов по плану · 235 адресов-кандидатов на карте.',view:'summary'},
   ];
 
-  const additionalSections = [
-    {title:'Три масштаба решения',points:[['2 страны','Казахстан и Кыргызстан проверяют стартовый формат.'],['6 рынков','Вариант расширения при подтверждении партнёра в Малайзии.'],['15 рынков','Полный горизонт исходной финмодели.']]},
-    {title:'Как устроена защита',points:[['Исследование','От диагностики X5 и отбора идей к выбору рынков.'],['Проверка и расчёт','Опрос покупателей, MVP, риски, финмодель и внедрение.'],['Демонстрация','Глобус, карточки и экономика по годам.']]},
-    {title:'Как тренды превратились в вопросы для X5',points:[['Покупатель (демография)','Как меняются регулярность походов и состав повседневной корзины?'],['Операции (роботизация и ИИ)','Какие процессы дают выигрыш при автоматизации?'],['Поставки (торговля)','Какие категории наиболее чувствительны к перебоям и затратам?']],
+  const additionalSections = {
+    'Итоговая защита':{title:'Проект в цифрах',lead:'Базовый сценарий · 15 рынков · 2027–2031',projectSummary:true,
+      points:[['Топ-5 в пяти странах','Цель проекта — войти в пятёрку продуктовых сетей на пяти рынках.'],['1 226 магазинов','Плановое количество точек к концу 2031 года в базовом сценарии.']]},
+    'Диагностика':{title:'Как тренды превратились в вопросы для X5',points:[['Покупатель (демография)','Как меняются регулярность походов и состав повседневной корзины?'],['Операции (роботизация и ИИ)','Какие процессы дают выигрыш при автоматизации?'],['Поставки (торговля)','Какие категории наиболее чувствительны к перебоям и затратам?']],
       chart:{title:'Доля топ-5 ритейлеров в обороте FMCG в России',data:[['2015',24.1],['2018',28.1],['2021',32.5],['2024',38.5],['2030',48,true],['2035',56,true],['2040',62,true]],unit:'%',max:70,source:'Данные и сценарный прогноз команды из блока 1 · INFOLine, Росстат и МСФО сетей'}},
-    {title:'От гипотезы к повторному отбору',points:[['1 · Наметили города','Алматы и Бишкек были предварительным ориентиром для проверки формата у дома.'],['2 · Увидели пробел','Не хватало сопоставимых данных о других рынках, конкуренции и условиях входа.'],['3 · Переделали подход','Расширили воронку, ввели общие критерии и выделили три волны.']]},
-    {title:'Как читать RICE',points:[['Охват × влияние × уверенность','Оценка отражает предполагаемый эффект для покупателей и уверенность команды.'],['÷ трудозатраты','Трудозатраты меняют приоритет. Источник оценок — рабочий лист команды ДЗ 2.1.']]},
-    {title:'Что влияло на отбор',points:[['75%','Веса спроса, роста и конкуренции в сумме.'],['25%','Веса отношений с РФ и логистики в сумме.']]},
-    {title:'Что проверим на фактических продажах',points:[['Первая покупка','Фиксируем первый чек и состав корзины.'],['Повторные визиты','Отслеживаем регулярность покупок и сравниваем с ожиданиями опроса.'],['Наличие','Сверяем запас ходовых товаров и причины упущенных продаж.']]},
-    {title:'Как росли международные сети',benchmarks:true},
-    {title:'Что проверить до новых обязательств',points:[['Трафик','Фактические чеки по времени суток и повторные покупки.'],['Ликвидность','Помесячный платёжный календарь X5 и подтверждённый капитал партнёра.'],['Локации','Параметры помещения, условия договора и тест поставок.']]},
-    {title:'Тест чувствительности по масштабу',lead:'Поступления −15%, выплаты +15%. NPV указан для полного, восьми- и шестирыночного вариантов.',cashFlow:true},
-    {title:'Контрольный срез на конец 2028 года',points:[['96 магазинов','Казахстан по базовому плану.'],['19 магазинов','Кыргызстан по базовому плану.'],['115 магазинов','Две пилотные страны вместе.']]},
-  ];
+    'Выбор области':{title:'От гипотезы к повторному отбору',points:[['1 · Наметили города','Алматы и Бишкек были предварительным ориентиром для проверки формата у дома.'],['2 · Увидели пробел','Не хватало сопоставимых данных о других рынках, конкуренции и условиях входа.'],['3 · Переделали подход','Расширили воронку, ввели общие критерии и выделили три волны.']]},
+    'Выбор рынков':{title:'Три волны на глобусе',waveGlobe:true},
+    'Итоговое предложение':{title:'Как росли международные сети',benchmarks:true},
+    'Экономика':{title:'Тест чувствительности по масштабу',lead:'Для теста NPV поступления снижены на 15%, выплаты увеличены на 15%.',cashFlow:true},
+  };
+
+  const baseProgram = YEARS.map(year => data.programSummary?.find(row => row.scenario === 'base' && row.year === year))
+    .map(row => row && {...row,currency:'RUB'});
 
   // Опубликованные вехи с трёх графиков MVP V1. Абсцисса — годы с начала наблюдения.
   const benchmarks = [
@@ -3561,6 +3656,8 @@ mapStyle();
   const counts = screens.map((_, index) => String(index + 1).padStart(2,'0'));
   let current = 0;
   let playing = false;
+  let requestedPage = null;
+  let returnAnimation;
   const revealObserver = typeof IntersectionObserver === 'function'
     ? new IntersectionObserver(entries => {
       for (const {target,isIntersecting} of entries) {
@@ -3645,6 +3742,8 @@ mapStyle();
       }
       result.append(grid);
     }
+    if (item.chart) result.append(renderTrend(item.chart));
+    if (item.financialSummary) result.append(renderAnnualProfit());
     if (item.checks) {
       const checks = el('div','story-checks');
       for (const [label,description] of item.checks) {
@@ -3702,6 +3801,7 @@ mapStyle();
     const graph = el('figure','story-trend');
     graph.append(el('figcaption','',chart.title));
     const columns = el('ol','story-columns');
+    columns.style.setProperty('--columns',chart.data.length);
     for (const [label,value,forecast] of chart.data) {
       const column = el('li',forecast ? 'is-forecast' : '');
       const fill = el('span','story-column-fill');
@@ -3789,17 +3889,88 @@ mapStyle();
     return svg;
   }
 
+  function renderProjectSummary() {
+    const metrics = [['net_receipts','Поступления X5 после налогов'],['payments','Выплаты X5'],['cash_flow','Чистый денежный поток X5']];
+    const row = el('dl','story-stats');
+    for (const [field,label] of metrics) {
+      const total = cumulativeAmounts(baseProgram,field).at(-1);
+      const card = el('div','story-metric');
+      card.append(el('dt','',label),el('dd','',formatRubles(total)));
+      row.append(card);
+    }
+    const profit = el('div','story-metric');
+    profit.append(el('dt','','Прибыль X5 после налогов'),el('dd','','5,22 млрд ₽'));
+    row.append(profit);
+    return row;
+  }
+
+  function renderAnnualProfit() {
+    const block = el('section','story-annual');
+    block.append(el('h2','','Прибыль X5 за 2031 год по сценариям'));
+    const row = el('dl','story-annual-values');
+    for (const [index,[value,share]] of [['3,13 млрд ₽','13,10%'],['6,34 млрд ₽','26,52%'],['0,10 млрд ₽','0,41%']].entries()) {
+      const cell = el('div');
+      cell.append(el('dt','',SCENARIOS[index].name),el('dd','',value),el('span','',share));
+      row.append(cell);
+    }
+    block.append(row,paragraph('Проценты показывают долю от чистой прибыли ООО «Агроторг» в 2025 году (23,90 млрд ₽).','story-source'));
+    return block;
+  }
+
+  function renderWaveGlobe() {
+    const figure = el('figure','story-wave-globe');
+    const svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
+    svg.setAttribute('viewBox','0 0 840 404');
+    svg.setAttribute('role','img');
+    svg.setAttribute('aria-label','Глобус с пятнадцатью подписанными рынками трёх волн экспансии');
+    const chart = d3.select(svg);
+    const view = d3.geoOrthographic().rotate([-64,-28,0]).scale(192).translate([420,202]);
+    const path = d3.geoPath(view);
+    chart.append('path').attr('d',path(sphere)).attr('fill','#d8ebf3').attr('stroke','#b7cfda');
+    chart.append('path').attr('d',path(graticule)).attr('fill','none').attr('stroke','#bfd8e4').attr('stroke-width',0.6);
+    chart.append('path').attr('d',path(land)).attr('fill','#fff').attr('stroke','#c1d0d7').attr('stroke-width',0.7);
+    chart.append('path').attr('d',path(innerBorders)).attr('fill','none').attr('stroke','#c1d0d7').attr('stroke-width',0.7);
+    const markets = [];
+    for (const feature of marketFeatures) {
+      const country = dataIndex.countries.get(MARKET_ISO.get(Number(feature.id)));
+      if (!country) continue;
+      const color = waveById.get(country.wave).color;
+      chart.append('path').attr('d',path(feature)).attr('fill',color).attr('fill-opacity',0.26).attr('stroke',color).attr('stroke-width',1.45);
+      const [x,y] = view(countryLabelAnchors[country.iso3]);
+      markets.push({label:country.country,color,x,y});
+    }
+    for (const side of ['left','right']) {
+      const onLeft = side === 'left';
+      const labels = markets.filter(({x}) => onLeft ? x<420 : x>=420).sort((a,b) => a.y-b.y);
+      const labelX = onLeft ? 158 : 682;
+      labels.forEach(({label,color,x,y},index) => {
+        const labelY = 48 + (labels.length>1 ? 308*index/(labels.length-1) : 154);
+        const elbow = onLeft ? 214 : 626;
+        chart.append('path').attr('d',`M${x},${y} L${elbow},${labelY} H${labelX}`)
+          .attr('fill','none').attr('stroke',color).attr('stroke-opacity',0.68).attr('stroke-width',1.1);
+        chart.append('circle').attr('cx',x).attr('cy',y).attr('r',2.8).attr('fill',color).attr('stroke','white').attr('stroke-width',0.7);
+        chart.append('text').attr('x',labelX+(onLeft ? -8 : 8)).attr('y',labelY).attr('text-anchor',onLeft ? 'end' : 'start')
+          .attr('dominant-baseline','central').text(label);
+      });
+    }
+    const legend = el('figcaption','story-wave-legend');
+    for (const wave of WAVES) legend.append(waveLabel('span',wave,'wave-line'));
+    figure.append(svg,legend);
+    return figure;
+  }
+
   function renderAdditional(item, section) {
     const panel = el('section','story-extra');
     panel.append(el('h2','',section.title));
     if (section.lead) panel.append(paragraph(section.lead));
     if (section.benchmarks) panel.append(renderBenchmarks());
-    if (item.table) panel.append(renderComparison(item.table));
+    if (section.projectSummary) panel.append(renderProjectSummary());
+    if (section.waveGlobe) panel.append(renderWaveGlobe());
     if (section.cashFlow) {
-      const rows = YEARS.map(value => data.programSummary?.find(row => row.scenario === 'base' && row.year === value))
-        .map(row => row && {...row,currency:'RUB'});
-      const flow = cumulativeAmounts(rows,'cash_flow');
-      panel.append(renderReceiptsChart(flow,YEARS.length-1,'Накопленный денежный поток X5 · базовый сценарий, 15 рынков'));
+      const row = el('div','story-sensitivity');
+      const flow = cumulativeAmounts(baseProgram,'cash_flow');
+      row.append(renderReceiptsChart(flow,YEARS.length-1,'Накопленный денежный поток X5 · база, 15 рынков'),renderComparison(item.table));
+      panel.append(row);
     }
     if (section.chart) panel.append(renderTrend(section.chart));
     if (section.points) {
@@ -3847,16 +4018,33 @@ mapStyle();
     }
   }
 
-  function showScreen() {
+  function arrangeCountryDetails() {
+    const column = selectors => {
+      const group = el('div','story-country-column');
+      for (const selector of selectors) {
+        const section = detail.querySelector(selector);
+        if (section) group.append(section);
+      }
+      return group;
+    };
+    const grid = el('div','story-country-grid');
+    grid.append(column(['.market-identity','.market-chart']),column(['.market-indicators','.market-finance','.receipts-chart']));
+    const addresses = detail.querySelector('.market-addresses');
+    const heading = detail.querySelector('.detail-heading');
+    detail.replaceChildren(heading,grid);
+    if (addresses) detail.append(addresses);
+  }
+
+  function showScreen(openDetails = false) {
     const item = screens[current];
-    const extra = additionalSections[current];
+    const extra = additionalSections[item.chapter];
+    const enteringGuide = item.view && !layer.dataset.view;
     layer.dataset.kind = item.kind || 'content';
     layer.dataset.view = item.view || '';
     layer.querySelector('#story-chapter').textContent = item.chapter;
     indexLabel.textContent = `${counts[current]} / ${counts.at(-1)}`;
     layer.style.setProperty('--story-progress',`${100*(current+1)/screens.length}%`);
-    previous.disabled = current === 0;
-    next.textContent = current === screens.length - 1 ? 'Открыть глобус' : 'Далее';
+
     pageToggle.hidden = !extra;
     scene.replaceChildren(renderContent(item));
     revealObserver?.disconnect();
@@ -3872,10 +4060,13 @@ mapStyle();
         }
       }
     }
+    requestedPage = null;
     scrollArea.scrollTop = 0;
+    arrangeGuide(item.view,enteringGuide);
+    if (openDetails && extra) scrollPage(true,false);
     updatePageToggle();
-    arrangeGuide(item.view);
     if (item.view) guideMap(item.view);
+    if (item.view === 'country') arrangeCountryDetails();
     if (item.view === 'summary') {
       renderProgramFinance();
       financeContent.querySelector('.receipts-line')?.setAttribute('pathLength','1');
@@ -3883,20 +4074,30 @@ mapStyle();
     scene.querySelector('#story-title').focus({preventScroll:true});
   }
 
+  function isDetailsPage() {
+    if (details.hidden) return false;
+    const top = details.getBoundingClientRect().top - scrollArea.getBoundingClientRect().top;
+    return requestedPage ?? (top <= scrollArea.clientHeight*0.35);
+  }
+
   function updatePageToggle() {
-    const onDetails = details.getBoundingClientRect().top - scrollArea.getBoundingClientRect().top <= scrollArea.clientHeight * 0.35;
+    const onDetails = isDetailsPage();
+    previous.disabled = current === 0 && !onDetails;
+    next.textContent = current === screens.length - 1 ? 'Открыть глобус' : 'Далее';
+    pageToggle.setAttribute('aria-expanded',onDetails);
     pageArrow.textContent = onDetails ? '↑' : '↓';
     pageLabel.textContent = onDetails ? 'К началу' : 'Подробнее';
   }
 
-  function scrollPage(toDetails) {
-    scrollArea.scrollTo({
-      top: toDetails ? details.getBoundingClientRect().top - scrollArea.getBoundingClientRect().top + scrollArea.scrollTop : 0,
-      behavior: reducedMotion.matches ? 'auto' : 'smooth',
-    });
+  function scrollPage(toDetails,animate = true) {
+    const top = toDetails ? details.getBoundingClientRect().top - scrollArea.getBoundingClientRect().top + scrollArea.scrollTop : 0;
+    const smooth = animate && !reducedMotion.matches && Math.abs(top-scrollArea.scrollTop)>1;
+    requestedPage = smooth ? toDetails : null;
+    scrollArea.scrollTo({top,behavior:smooth ? 'smooth' : 'auto'});
+    updatePageToggle();
   }
 
-  function arrangeGuide(view) {
+  function arrangeGuide(view,enteringGuide = false) {
     const summary = view === 'summary';
     financePanel.hidden = !summary;
     detailPanel.hidden = summary;
@@ -3912,19 +4113,38 @@ mapStyle();
     mapCard.inert = Boolean(view);
     detailPanel.inert = Boolean(view);
     if (view && workspace.parentElement !== mapSlot) mapSlot.append(workspace);
+    if (enteringGuide && !reducedMotion.matches) {
+      workspace.classList.add('story-guide-opening');
+      workspace.getBoundingClientRect();
+      requestAnimationFrame(() => workspace.classList.remove('story-guide-opening'));
+    }
     if (!view && workspace.parentElement === mapSlot) mapHome.after(workspace);
   }
 
   function finish() {
+    const previousPanel = layer.dataset.view === 'summary' ? financePanel : detailPanel;
+    const previousWidth = layer.dataset.view ? previousPanel.getBoundingClientRect().width : 0;
     playing = false;
     arrangeGuide();
     layer.hidden = true;
     replay.hidden = false;
     for (const surface of mapSurfaces) surface.inert = false;
+    if (previousWidth && !reducedMotion.matches && matchMedia('(min-width:1000px)').matches) {
+      const currentColumns = getComputedStyle(workspace).gridTemplateColumns;
+      const contentWidth = mapCard.getBoundingClientRect().width + detailPanel.getBoundingClientRect().width;
+      const mapWidth = Math.max(0,contentWidth-previousWidth);
+      if (mapWidth) {
+        returnAnimation = workspace.animate(
+          [{gridTemplateColumns:`${mapWidth}px ${previousWidth}px`},{gridTemplateColumns:currentColumns}],
+          {duration:550,easing:'cubic-bezier(.22,.74,.3,1)'}
+        );
+      }
+    }
     byId('globe').focus({preventScroll:true});
   }
 
   function start() {
+    returnAnimation?.cancel();
     toggleSettings(false);
     stopPlayback();
     stopRotation();
@@ -3937,18 +4157,27 @@ mapStyle();
   }
 
   function navigate(direction) {
+    if (!details.hidden && isDetailsPage() === (direction < 0)) {
+      scrollPage(direction > 0);
+      return;
+    }
     if (current + direction === screens.length) return finish();
     if (current + direction < 0) return;
     current += direction;
-    showScreen();
+    showScreen(direction < 0);
   }
 
   replay.addEventListener('click', start);
   skip.addEventListener('click', finish);
   next.addEventListener('click', () => navigate(1));
   previous.addEventListener('click', () => navigate(-1));
-  pageToggle.addEventListener('click', () => scrollPage(pageArrow.textContent === '↓'));
-  scrollArea.addEventListener('scroll', updatePageToggle, {passive:true});
+  pageToggle.addEventListener('click', () => scrollPage(!isDetailsPage()));
+  scrollArea.addEventListener('scroll',updatePageToggle,{passive:true});
+  scrollArea.addEventListener('scrollend',() => {
+    requestedPage = null;
+    updatePageToggle();
+  });
+  scrollArea.addEventListener('wheel',() => { requestedPage = null; },{passive:true});
   document.addEventListener('keydown', event => {
     if (!playing || event.ctrlKey || event.altKey || event.metaKey) return;
     const vertical = ['ArrowUp','ArrowDown'].includes(event.key);
