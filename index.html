@@ -816,6 +816,8 @@ THIS SOFTWARE.
 <style>
 #defense-story {
   --story-green:#075534;
+  --story-red:#c82027;
+  --story-red-dark:#a5161c;
   --story-ink:#183129;
   --story-line:#d8e2d9;
   position:fixed;inset:0;z-index:20;
@@ -827,10 +829,11 @@ THIS SOFTWARE.
 #defense-story button:disabled{opacity:.42;cursor:default}
 .story-top,.story-nav{display:flex;align-items:center;gap:18px;padding:12px clamp(18px,5vw,75px);background:#fff;border-bottom:1px solid var(--story-line)}
 .story-top p{margin-left:auto;font-size:15px;font-weight:750;color:#3d5d4d}
-.story-brand{font-size:clamp(16px,2vw,24px);letter-spacing:-.04em}
-.story-brand span{color:#c52127}
+.story-brand{display:flex;align-items:center;gap:10px;font-size:clamp(16px,2vw,24px);letter-spacing:-.04em}
+.story-brand img{display:block;flex:none}
+.story-brand b{color:var(--story-red)}
 #defense-story .story-close{padding:0;width:44px;font-size:27px;line-height:1}
-#story-scene{overflow:auto;overscroll-behavior:contain}
+.story-content{min-height:0;overflow:auto;overscroll-behavior:contain}
 .story-slide{max-width:1390px;margin:auto;padding:clamp(22px,4.2vw,66px) clamp(20px,5vw,75px) 25px;animation:story-enter .36s ease both}
 @keyframes story-enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 .story-slide h1{max-width:1050px;margin:0;padding:0;border:0;color:inherit;font-size:clamp(32px,5.25vw,76px);line-height:1.04;letter-spacing:-.064em}
@@ -840,15 +843,25 @@ THIS SOFTWARE.
 .story-metric{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:5px;padding:15px 19px;border-radius:15px;background:#dceee0}
 .story-metric dd{color:var(--story-green);font-size:clamp(25px,3.8vw,54px);line-height:1.06;font-weight:800;letter-spacing:-.06em;font-variant-numeric:tabular-nums}
 .story-metric dt{font-size:15px;font-weight:700}
+.story-metric:first-child{background:#fce5e5}
+.story-metric:first-child dd{color:var(--story-red-dark)}
 .story-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr));gap:12px;margin:14px 0 18px}
 .story-card{background:white;border:1px solid var(--story-line);border-radius:15px;padding:16px 18px}
 .story-card h2{color:var(--story-green);font-size:clamp(17px,2vw,24px);letter-spacing:-.035em;margin:0 0 6px}
 .story-card p,.story-takeaway{font-size:clamp(16px,1.35vw,20px)}
 .story-takeaway{font-weight:750;border-left:4px solid #21834f;padding:2px 0 2px 13px;margin:14px 0 0;max-width:1040px}
 .story-source{font-size:13px;color:#425b50;margin-top:12px}
+.story-checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.story-check{background:#e5f1e7;border-radius:15px;padding:12px 16px}
+.story-check h2{color:var(--story-green);font-size:19px;margin-bottom:4px}
+.story-check p{font-size:16px}
+#defense-story[data-kind="implementation"] .story-slide{padding-top:clamp(20px,3vw,40px)}
+#defense-story[data-kind="implementation"] .story-slide h1{font-size:clamp(31px,4.6vw,61px)}
+#defense-story[data-kind="implementation"] .story-card p{font-size:16px}
 .story-bars{list-style:none;padding:0;max-width:850px;margin:14px 0;display:grid;gap:7px}
 .story-bars li{position:relative;isolation:isolate;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:38px;padding:6px 12px;border-radius:8px;background:#edf2ed;overflow:hidden;font-weight:750}
 .story-bar-fill{position:absolute;inset:0 auto 0 0;z-index:-1;background:#c9e6d1;width:var(--extent);transform-origin:left;animation:story-bar .5s ease both}
+.story-bars li:first-child .story-bar-fill{background:#ffc9ca}
 @keyframes story-bar{from{transform:scaleX(0)}}
 .story-table-wrap{overflow:auto}
 .story-table{border-collapse:collapse;width:100%;margin-top:5px;border-bottom:1px solid var(--story-line);font-variant-numeric:tabular-nums}
@@ -856,38 +869,56 @@ THIS SOFTWARE.
 .story-table th:first-child{text-align:left}
 .story-table tbody tr:last-child{background:#dceee0}
 .story-nav{border:0;border-top:1px solid var(--story-line);position:relative}
-.story-nav::before{content:'';position:absolute;left:0;top:-2px;height:3px;width:var(--story-progress);background:#167843;transition:width .28s}
+.story-nav::before{content:'';position:absolute;left:0;top:-2px;height:3px;width:var(--story-progress);background:var(--story-red);transition:width .28s}
 #story-index{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:750}
 .story-keyhint{color:#425b50;font-size:14px}
-#defense-story #story-next{margin-left:auto;color:white;background:var(--story-green);border-color:var(--story-green)}
+#defense-story #story-next{margin-left:auto;color:white;background:var(--story-red);border-color:var(--story-red)}
+#defense-story #story-next:hover{background:var(--story-red-dark)}
+#defense-story[data-kind="cover"] .story-content{display:grid}
 #defense-story[data-kind="cover"] #story-scene{background:radial-gradient(ellipse at 87% 38%,#207849 0,transparent 58%),#073723;color:white;display:grid;align-items:center}
 #defense-story[data-kind="cover"] .story-slide{width:100%;padding-block:26px 36px}
 #defense-story[data-kind="cover"] .story-slide h1{font-size:clamp(43px,8.6vw,124px);max-width:1060px;line-height:.98}
 #defense-story[data-kind="cover"] .story-metric{background:#154c34;border:1px solid #497a62}
+#defense-story[data-kind="cover"] .story-metric:first-child{background:#a81720;border-color:#db6b71}
 #defense-story[data-kind="cover"] .story-metric dd{color:#fff}
-#defense-story[data-kind="guide"]{background:transparent;pointer-events:none}
-#defense-story[data-kind="guide"] .story-top,#defense-story[data-kind="guide"] .story-nav{pointer-events:auto}
-#defense-story[data-kind="guide"] #story-scene{align-self:end;width:min(760px,calc(100% - 28px));margin:0 auto 10px;background:#f6f9f3f5;border:1px solid var(--story-line);border-radius:16px;box-shadow:0 12px 40px #13382a2c;max-height:34vh;pointer-events:auto}
-#defense-story[data-kind="guide"] .story-slide{padding:13px 18px 15px}
+#defense-story[data-kind="guide"] .story-content{display:grid;grid-template-rows:auto minmax(0,1fr)}
+#defense-story[data-kind="guide"] .story-slide{max-width:1680px;padding:13px clamp(15px,3vw,48px) 10px}
 #defense-story[data-kind="guide"] .story-slide h1{font-size:clamp(23px,3vw,34px)}
 #defense-story[data-kind="guide"] .story-lead{margin:5px 0;font-size:16px}
 #defense-story[data-kind="guide"] .story-takeaway{margin-top:7px;font-size:16px}
+#story-map-slot{min-height:0;padding:0 clamp(12px,3vw,48px) 12px}
+#story-map-slot .workspace{padding:0;max-height:none;height:100%;gap:16px;align-items:stretch}
+#story-map-slot .workspace.story-with-summary{grid-template-columns:minmax(0,1.08fr) minmax(315px,1fr)}
+#story-map-slot .map-card{display:grid;grid-template-rows:minmax(0,1fr) auto}
+#story-map-slot .map-stage{height:auto;max-height:none;min-height:0}
+#story-map-slot .side{grid-template-rows:minmax(0,1fr)}
+#story-map-slot .data-footer{display:none}
+#story-map-slot .timeline{--timeline-height:54px;padding-block:6px;min-height:54px}
+#story-map-slot .timeline-label{display:none}
+.story-finance-panel{min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain;border:1px solid var(--story-line);background:#fff;border-radius:20px;padding:16px}
+.story-finance-panel h2{color:var(--story-green);font-size:23px}
+.story-finance-panel>p{margin:2px 0 12px;color:#425b50;font-size:14px}
+.story-finance-panel .program-overview{grid-template-columns:1fr;margin-bottom:15px;gap:12px}
+.story-finance-panel .program-table th,.story-finance-panel .program-table td{padding:6px}
+.story-finance-panel .receipts-chart svg{max-height:100px}
+.story-finance-panel .receipts-line{stroke-dasharray:1;stroke-dashoffset:0;animation:story-line .65s ease both}
+@keyframes story-line{from{stroke-dashoffset:1}}
 #story-replay{position:fixed;z-index:9;right:24px;bottom:15px;background:#075534;color:white;border-color:#075534;box-shadow:0 3px 12px #163c3730}
-#program-dialog.story-program{position:fixed;inset:85px 24px auto auto;margin:0;width:min(760px,68vw);max-height:calc(100dvh - 260px);overflow:hidden;z-index:10;padding:18px}
-.story-program .dialog-head form,.story-program .program-toolbar label{display:none}
-.story-program .program-toolbar{margin-bottom:10px}
-.story-program .program-overview{margin-bottom:12px}
-@media(max-width:850px){#program-dialog.story-program{inset:75px 14px auto auto;width:calc(100vw - 28px)}.story-program .program-overview{grid-template-columns:1fr}}
+@media(max-width:760px){
+  #defense-story[data-kind="guide"] .story-content{display:block}
+  #story-map-slot .workspace,#story-map-slot .workspace.story-with-summary{grid-template-columns:1fr;height:auto}
+  #story-map-slot .map-stage{min-height:310px}
+}
 @media(max-width:600px){
   .story-top,.story-nav{gap:9px;padding-inline:12px}
   .story-top p{font-size:13px}
   .story-keyhint{display:none}
   .story-slide{padding-inline:19px}
-  .story-stats,.story-cards{grid-template-columns:1fr}
+  .story-stats,.story-cards,.story-checks{grid-template-columns:1fr}
   #story-replay{right:12px;bottom:12px}
 }
 @media(max-height:760px){.story-slide{padding-top:22px}.story-lead{margin-bottom:13px}.story-slide h1{font-size:clamp(31px,4.4vw,63px)}}
-@media(prefers-reduced-motion:reduce){.story-slide,.story-bar-fill{animation:none}.story-nav::before{transition:none}}
+@media(prefers-reduced-motion:reduce){.story-slide,.story-bar-fill,.story-finance-panel .receipts-line{animation:none}.story-nav::before{transition:none}}
 
 </style>
 </head>
@@ -3314,11 +3345,14 @@ mapStyle();
 </script>
 <section id="defense-story" aria-labelledby="story-title">
   <header class="story-top">
-    <strong class="story-brand">«Пятёрочка» <span>5×5×5</span></strong>
+    <strong class="story-brand"><img src="data:image/png;base64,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" alt="" width="34" height="34"><span>«Пятёрочка» <b>5×5×5</b></span></strong>
     <p id="story-chapter"></p>
     <button class="story-close" id="story-skip" type="button" aria-label="Перейти к глобусу" title="Перейти к глобусу">×</button>
   </header>
-  <div id="story-scene"></div>
+  <div class="story-content">
+    <div id="story-scene"></div>
+    <div id="story-map-slot" hidden></div>
+  </div>
   <footer class="story-nav" aria-label="Навигация по презентации">
     <button id="story-back" type="button">Назад</button>
     <span id="story-index" aria-live="polite"></span>
@@ -3340,13 +3374,27 @@ mapStyle();
   const skip = layer.querySelector('#story-skip');
   const replay = document.querySelector('#story-replay');
   const mapSurfaces = [document.querySelector('.masthead'),document.querySelector('.workspace')];
+  const workspace = mapSurfaces[1];
+  const mapSlot = layer.querySelector('#story-map-slot');
+  const mapHome = document.createComment('Workspace location outside presentation');
+  workspace.before(mapHome);
+  const mapCard = workspace.querySelector('.map-card');
+  const detailPanel = workspace.querySelector('.side');
+  const financeContent = byId('program-finance');
+  const financeHome = financeContent.parentElement;
+  const financePanel = el('section','story-finance-panel');
+  financePanel.setAttribute('aria-label','Итоги проекта');
+  financePanel.hidden = true;
+  financePanel.tabIndex = 0;
+  financePanel.append(el('h2','','Итоги проекта'),el('p','','Весь проект · все волны'));
+  workspace.append(financePanel);
 
   // Content, evidence and chart labels for the draft. The spoken script is separate.
   const screens = [
     {chapter:'Итоговая защита',kind:'cover',title:'Международная экспансия «Пятёрочки»',subtitle:'От исследования X5 и проверки спроса до экономики по сценариям и интерактивного глобуса.',
       stats:[['2027–2031','горизонт программы'],['15','рынков в полной модели'],['3','волны экспансии']]},
     {chapter:'Команда',title:'Пять участников проекта',subtitle:'Исследование → выбор инициативы → проверка → экономика и внедрение → демонстрация.',
-      cards:[['Айвар','Диагностика, выбор области и общая история.'],['Серёга','Приоритизация инициатив и сравнение рынков.'],['Аня','Проверка гипотез и выводы опроса.'],['Тимофей','Риски, экономика и план внедрения.'],['Ведущий демонстрации','Визуализация и показ глобуса.']]},
+      cards:[['Айвар','Диагностика, выбор области и общая история.'],['Серёга','Приоритизация инициатив и сравнение рынков.'],['Аня','Проверка гипотез и выводы опроса.'],['Тимофей','Риски, экономика и план внедрения.'],['Илья','Создал интерактивный глобус, оформлял презентации и другие визуальные материалы проекта, координировал работу команды.']]},
     {chapter:'Диагностика',title:'Где «Пятёрочке» искать рост?',subtitle:'Первый блок связал глобальные тренды с решениями, на которые розничная сеть может влиять.',
       cards:[['Демография','Возраст и состав домохозяйств влияют на размер корзины и формат покупки.'],['Автоматизация','Технологии меняют стоимость повторяющихся процессов в магазинах и на складах.'],['Торговля и поставки','Торговые связи влияют на доступность поставщиков и стоимость выхода на соседние рынки.'],['Климат','Жара и погодные сбои влияют на холодовую цепь, списания и энергозатраты.']],
       takeaway:'После обратной связи связали каждый тренд с конкретной бизнес-гипотезой.',source:'Блок 1 · доработанное исследование трендов'},
@@ -3376,9 +3424,10 @@ mapStyle();
       stats:[['+5,22 млрд ₽','базовый сценарий'],['+12,76 млрд ₽','оптимистичный сценарий'],['−3,01 млрд ₽','стрессовый сценарий']],
       table:{headers:['Вариант','Точек к 2031','NPV в базе','NPV в тесте'],rows:[['15 рынков','1 226','+1 369 млн ₽','−171 млн ₽'],['8 рынков','945','+1 745 млн ₽','+400 млн ₽'],['6 рынков','780','+1 721 млн ₽','+486 млн ₽']]},
       takeaway:'Тест чувствительности: поступления −15%, выплаты +15%. Вариант на шесть рынков — пять целевых стран и Малайзия при подтверждении партнёра.',source:'Финмодель ДЗ 3.2 · X5-Strategy, «Сравнение»'},
-    {chapter:'Внедрение',title:'От подготовки пилотов к следующей волне',subtitle:'Предварительная схема · этапы, ресурсы и ответственных уточним по таблице А1.',
-      cards:[['Подготовка','Проверить оператора, помещения, смету, финансирование и маршрут поставок.'],['Первая волна','Старт продаж в модели: Казахстан — июль 2027, Кыргызстан — октябрь 2027.'],['Вторая волна','Первая страна по календарю — Узбекистан, июль 2028. Проверки: экономика пилота, финансирование и операционная готовность.'],['Третья волна','Первый возможный старт в модели — июль 2030. Рассматривать отдельно по каждой стране.']],
-      takeaway:'Полная модель охватывает 15 рынков. Рекомендация на шесть рынков зависит от проверок и готовности партнёров.',source:'Финмодель ДЗ 3.2 · «Календарь волн» · X5-Strategy'},
+    {chapter:'Внедрение',kind:'implementation',title:'Как запускаем и когда расширяемся',subtitle:'Три волны по календарю финмодели. Следующие запуски зависят от результатов проверок.',
+      cards:[['2027 · Пилоты','Казахстан — июль, Кыргызстан — октябрь. Директор по франшизе. Команда запуска из 5–7 человек, ИТ-интеграторы и юристы.'],['2028–2029 · Расширение','Старт в Узбекистане в июле 2028. Региональный директор. Менеджеры по партнёрам, локализация ИТ и аудит.'],['2030–2031 · Сложные рынки','Первый старт в календаре — июль 2030. Вице-президент по глобальному развитию. Команда сделок и совместных предприятий, адаптация под местные рынки.']],
+      checks:[['Переход 1 → 2','Трафик пилотов ≥90% плана, EBITDA оператора >0 и подтверждённое финансирование. Ориентир безубыточности нового магазина с РЦ и офисом — 592 чека в день в Казахстане и 523 в Кыргызстане.'],['Переход 2 → 3','Проверяем темп открытий, долю логистики и закупок в выручке и покрытие расходов международной дирекции роялти и взносами второй волны. Срез на конец 2028 — 115 магазинов по плану в двух пилотных странах.']],
+      takeaway:'Если критерии не выполнены, ставим следующий запуск на паузу, продлеваем проверку на 6–12 месяцев и пересматриваем локации, поставки или условия с партнёром.',source:'План внедрения · финмодель ДЗ 3.2, календарь и чувствительность'},
     {chapter:'Демонстрация MVP',kind:'guide',title:'2027 · первая волна',subtitle:'Начинаем с пилотного Казахстана.',
       guide:'Карточка страны показывает план открытий, график роста и экономику рынка. Карта и карточка используют выбранный год и сценарий.',view:'country'},
     {chapter:'Демонстрация MVP',kind:'guide',title:'От страны к отдельной точке',subtitle:'Открываем карточку одного из кандидатов.',
@@ -3395,6 +3444,29 @@ mapStyle();
     return el('p',className,text);
   }
 
+  function animateMetric(node, label) {
+    const match = label.match(/^([+−]?)(\d+(?:[ ,.]\d+)*)(%.*| из \d+| млн.*| млрд.*| месяцев.*)?$/u);
+    if (reducedMotion.matches || !match) return;
+    const [,sign, digits, unit = ''] = match;
+    const target = Number(digits.replaceAll(' ','').replace(',','.'));
+    if (!Number.isFinite(target)) return;
+    const decimals = digits.split(/[,.]/)[1]?.length ?? 0;
+    const formatting = new Intl.NumberFormat('ru-RU',{minimumFractionDigits:decimals,maximumFractionDigits:decimals});
+    const value = el('span','',label);
+    value.setAttribute('aria-hidden','true');
+    node.textContent = '';
+    node.setAttribute('aria-label',label);
+    node.append(value);
+    const start = performance.now();
+    function frame(time) {
+      if (!node.isConnected) return;
+      const progress = Math.min(1,Math.max(0,(time - start)/480));
+      value.textContent = progress === 1 ? label : `${sign}${formatting.format(target * (1-(1-progress)**3))}${unit}`;
+      if (progress < 1) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+
   function renderContent(item) {
     const result = el('article','story-slide');
     const heading = el('h1','',item.title);
@@ -3406,7 +3478,9 @@ mapStyle();
       const row = el('dl','story-stats');
       for (const [value,label] of item.stats) {
         const metric = el('div','story-metric');
-        metric.append(el('dt','',label),el('dd','',value));
+        const number = el('dd','',value);
+        animateMetric(number,value);
+        metric.append(el('dt','',label),number);
         row.append(metric);
       }
       result.append(row);
@@ -3419,6 +3493,15 @@ mapStyle();
         grid.append(card);
       }
       result.append(grid);
+    }
+    if (item.checks) {
+      const checks = el('div','story-checks');
+      for (const [label,description] of item.checks) {
+        const check = el('section','story-check');
+        check.append(el('h2','',label),paragraph(description));
+        checks.append(check);
+      }
+      result.append(checks);
     }
     if (item.bars) {
       const list = el('ul','story-bars');
@@ -3483,7 +3566,6 @@ mapStyle();
   }
 
   function showScreen() {
-    closeSummary();
     const item = screens[current];
     layer.dataset.kind = item.kind || 'content';
     layer.querySelector('#story-chapter').textContent = item.chapter;
@@ -3492,27 +3574,38 @@ mapStyle();
     previous.disabled = current === 0;
     next.textContent = current === screens.length - 1 ? 'Открыть глобус' : 'Далее';
     scene.replaceChildren(renderContent(item));
-    scene.scrollTop = 0;
+    scene.parentElement.scrollTop = 0;
+    arrangeGuide(item.view);
     if (item.view) guideMap(item.view);
     if (item.view === 'summary') {
       renderProgramFinance();
-      programDialog.classList.add('story-program');
-      programDialog.inert = true;
-      programDialog.show();
+      financeContent.querySelector('.receipts-line')?.setAttribute('pathLength','1');
     }
     scene.querySelector('#story-title').focus({preventScroll:true});
   }
 
-  function closeSummary() {
-    if (!programDialog.classList.contains('story-program')) return;
-    programDialog.close();
-    programDialog.inert = false;
-    programDialog.classList.remove('story-program');
+  function arrangeGuide(view) {
+    const summary = view === 'summary';
+    financePanel.hidden = !summary;
+    detailPanel.hidden = summary;
+    workspace.classList.toggle('story-with-summary',summary);
+    if (summary) {
+      financePanel.append(financeContent);
+      financePanel.scrollTop = 0;
+    } else if (financeContent.parentElement !== financeHome) {
+      financeHome.append(financeContent);
+    }
+    mapSlot.hidden = !view;
+    workspace.inert = !view && playing;
+    mapCard.inert = Boolean(view);
+    detailPanel.inert = Boolean(view);
+    if (view && workspace.parentElement !== mapSlot) mapSlot.append(workspace);
+    if (!view && workspace.parentElement === mapSlot) mapHome.after(workspace);
   }
 
   function finish() {
-    closeSummary();
     playing = false;
+    arrangeGuide();
     layer.hidden = true;
     replay.hidden = false;
     for (const surface of mapSurfaces) surface.inert = false;
