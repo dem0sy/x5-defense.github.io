@@ -815,34 +815,35 @@ THIS SOFTWARE.
 -->
 <style>
 #defense-story {
-  --story-green:#075534;
-  --story-red:#c82027;
+  --story-green:#087942;
+  --story-red:#e21c23;
   --story-red-dark:#a5161c;
-  --story-ink:#183129;
-  --story-line:#d8e2d9;
+  --story-ink:#202129;
+  --story-line:#e4e4e7;
+  --story-surface:#f3f3f4;
   position:fixed;inset:0;z-index:20;
   display:grid;grid-template-rows:auto minmax(0,1fr) auto;
-  background:#f6f8f3;color:var(--story-ink);
+  background:#fff;color:var(--story-ink);
 }
-#defense-story :is(.story-top,.story-nav) button{font:inherit;font-weight:800;min-height:44px;border-radius:999px;border:1px solid var(--story-line);padding:8px 18px;background:white}
+#defense-story :is(.story-top,.story-nav) button{font:inherit;font-weight:800;min-height:44px;border-radius:999px;border:1px solid var(--story-line);padding:8px 18px;background:var(--story-surface)}
 #defense-story :is(.story-top,.story-nav) button:hover{border-color:var(--story-green)}
 #defense-story :is(.story-top,.story-nav) button:disabled{opacity:.42;cursor:default}
-.story-top,.story-nav{display:flex;align-items:center;gap:18px;padding:12px clamp(18px,5vw,75px);background:#fff;border-bottom:1px solid var(--story-line)}
-.story-top p{margin-left:auto;font-size:15px;font-weight:750;color:#3d5d4d}
+.story-top,.story-nav{display:flex;align-items:center;gap:18px;padding:10px clamp(18px,5vw,75px);background:#fff;border-bottom:1px solid var(--story-line)}
+.story-top p{margin-left:auto;padding:7px 13px;border-radius:999px;background:var(--story-surface);font-size:14px;font-weight:750;color:#404048}
 .story-brand{display:flex;align-items:center;gap:10px;font-size:clamp(16px,2vw,24px);letter-spacing:-.04em}
 .story-brand img{display:block;flex:none}
 .story-brand b{color:var(--story-red)}
 #defense-story .story-top .story-close{padding:0;width:44px;font-size:27px;line-height:1}
 .story-content{min-height:0;overflow:auto;overscroll-behavior:contain;position:relative}
 #defense-story:not([data-kind="guide"]) :is(#story-scene,#story-details){min-height:100%}
-#defense-story:not([data-kind="guide"]) #story-details{background:#edf4ee;border-top:1px solid var(--story-line)}
-.story-slide{max-width:1390px;margin:auto;padding:clamp(22px,4.2vw,66px) clamp(20px,5vw,75px) 25px;animation:story-enter .36s ease both}
+#defense-story:not([data-kind="guide"]) #story-details{background:#f8f8f9;border-top:1px solid var(--story-line)}
+.story-slide{max-width:1390px;margin:auto;display:flow-root;padding:clamp(20px,3.8vh,38px) clamp(20px,5vw,75px) 22px;animation:story-enter .36s ease both}
 @keyframes story-enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-.story-slide h1{max-width:1050px;margin:0;padding:0;border:0;color:inherit;font-size:clamp(32px,5.25vw,76px);line-height:1.04;letter-spacing:-.064em}
+.story-slide h1{max-width:1050px;margin:0;padding:0;border:0;color:inherit;font-size:clamp(30px,min(4.5vw,7.4vh),68px);line-height:1.04;letter-spacing:-.064em}
 .story-slide h1:focus{outline:none}
-.story-lead{max-width:910px;margin:14px 0 22px;font-size:clamp(17px,2vw,24px);line-height:1.32}
+.story-lead{max-width:910px;margin:12px 0 18px;font-size:clamp(17px,min(1.7vw,2.8vh),23px);line-height:1.32}
 .story-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr));gap:12px;margin:0 0 18px}
-.story-metric{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:5px;padding:15px 19px;border-radius:15px;background:#dceee0}
+.story-metric{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:5px;padding:14px 17px;border-radius:22px;background:#e4f3e8}
 .story-metric dd{color:var(--story-green);font-size:clamp(25px,3.8vw,54px);line-height:1.06;font-weight:800;letter-spacing:-.06em;font-variant-numeric:tabular-nums}
 .story-metric dt{font-size:15px;font-weight:700}
 .story-metric.is-negative{background:#fce5e5}
@@ -851,10 +852,11 @@ THIS SOFTWARE.
 .story-magnitude .story-bar-fill{background:var(--story-green)}
 .is-negative .story-magnitude .story-bar-fill{background:var(--story-red-dark)}
 .story-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr));gap:12px;margin:14px 0 18px}
-.story-card{background:white;border:1px solid var(--story-line);border-radius:15px;padding:16px 18px}
+.story-card{background:var(--story-surface);border:1px solid transparent;border-radius:22px;padding:14px 17px}
+#story-details .story-card{background:#fff}
 .story-card :is(h2,h3){color:var(--story-green);font-size:clamp(17px,2vw,24px);letter-spacing:-.035em;margin:0 0 6px}
 #defense-story[data-kind="markets"] .story-slide .story-card h2{color:var(--story-red-dark)}
-.story-card p,.story-takeaway{font-size:clamp(16px,1.35vw,20px)}
+.story-card p,.story-takeaway{font-size:clamp(15px,min(1.3vw,2.6vh),19px)}
 .story-takeaway{font-weight:750;border-left:4px solid #21834f;padding:2px 0 2px 13px;margin:14px 0 0;max-width:1040px}
 .story-source{font-size:13px;color:#425b50;margin-top:12px}
 .story-checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -876,14 +878,36 @@ THIS SOFTWARE.
 .story-table th,.story-table td{padding:10px 12px;text-align:right;border-top:1px solid var(--story-line);white-space:nowrap}
 .story-table th:first-child{text-align:left}
 .story-table tbody tr:last-child{background:#dceee0}
-.story-extra{max-width:1390px;margin:auto;padding:clamp(23px,3vw,44px) clamp(20px,5vw,75px) 30px}
-.story-extra>h2{font-size:clamp(26px,4vw,47px);letter-spacing:-.04em;margin-bottom:12px}
+.story-extra{max-width:1390px;margin:auto;display:flow-root;padding:clamp(18px,3.2vh,35px) clamp(20px,5vw,75px) 22px}
+.story-extra>h2{font-size:clamp(25px,min(3.4vw,5.6vh),45px);letter-spacing:-.04em;margin-bottom:12px}
 .story-extra>p{margin-bottom:14px;font-size:18px}
 .story-extra>*{transition:opacity .34s ease,transform .34s ease}
 .story-extra .story-await-reveal{opacity:0;transform:translateY(14px)}
-.story-funnel{display:grid;gap:8px;list-style:none;padding:0;max-width:870px}
-.story-funnel li{position:relative;isolation:isolate;display:flex;align-items:center;gap:14px;min-height:50px;padding:8px 14px;border-radius:10px;background:#edf2ed;overflow:hidden}
-.story-funnel strong{font-size:23px}
+.story-funnel{display:grid;gap:5px;justify-items:center;list-style:none;margin:0 auto 15px;padding:0;width:min(100%,760px)}
+.story-funnel li{display:flex;align-items:center;justify-content:center;gap:10px;text-align:center;min-height:clamp(41px,5.5vh,55px);padding:4px 9%;clip-path:polygon(0 0,100% 0,95% 100%,5% 100%);font-size:clamp(13px,1.35vw,18px);font-weight:750;line-height:1.04}
+.story-funnel li:nth-child(1){width:100%;background:#087843;color:white}
+.story-funnel li:nth-child(2){width:89%;background:#65bd82;color:#10271a}
+.story-funnel li:nth-child(3){width:79%;background:#c9ebd2;color:#123520}
+.story-funnel strong{font-size:clamp(21px,2.3vw,32px);font-variant-numeric:tabular-nums}
+.story-benchmarks{max-width:1070px}
+.story-benchmark-choices{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+#defense-story .story-benchmark-choices button{min-height:38px;border:0;border-radius:999px;padding:6px 16px;font-weight:750;color:var(--story-ink);background:#e8e8eb}
+#defense-story .story-benchmark-choices button[aria-pressed="true"]{color:white;background:var(--story-red-dark)}
+.story-benchmark-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(155px,26%);gap:8px 18px;background:white;border-radius:22px;padding:14px 16px}
+.story-benchmark-panel :is(h3,p){grid-column:1/-1;margin:0}
+.story-benchmark-panel h3{font-size:clamp(17px,2.1vw,25px)}
+.story-benchmark-chart{width:100%;height:auto;max-height:min(37vh,320px);background:#f5f5f6;border-radius:14px}
+.story-benchmark-chart text{font:13px system-ui,sans-serif;fill:#41434a}
+.story-benchmark-grid{stroke:#d9dadf;stroke-dasharray:3 3}
+.story-benchmark-chart path{fill:none;stroke:var(--series);stroke-width:2.7}
+.story-benchmark-chart circle{fill:var(--series);stroke:white;stroke-width:1}
+.story-benchmark-legend{display:grid;align-content:center;gap:8px;list-style:none;padding:0;margin:0}
+.story-benchmark-legend li{border-left:3px solid var(--series);border-radius:8px;background:var(--story-surface);padding:5px 8px;line-height:1.25}
+.story-benchmark-legend strong{display:block;color:var(--series)}
+.story-benchmarks .series-0{--series:#c2202c}
+.story-benchmarks .series-1{--series:#087942}
+.story-benchmarks .series-2{--series:#2758a5}
+.story-benchmark-note{font-size:14px}
 .story-extra .receipts-chart{max-width:660px}
 .story-extra .receipts-chart svg{max-height:140px}
 .story-trend{max-width:900px;margin:12px 0 16px;padding:12px 16px;border:1px solid var(--story-line);border-radius:16px;background:#fff}
@@ -906,11 +930,11 @@ THIS SOFTWARE.
 #story-page-toggle [aria-hidden]{font-size:19px;line-height:1}
 #defense-story #story-next{margin-left:auto;color:white;background:var(--story-red);border-color:var(--story-red)}
 #defense-story #story-next:hover{background:var(--story-red-dark)}
-#defense-story[data-kind="cover"] #story-scene{background:radial-gradient(ellipse at 87% 38%,#207849 0,transparent 58%),#073723;color:white;display:grid;align-items:center}
-#defense-story[data-kind="cover"] .story-slide{width:100%;padding-block:26px 36px}
-#defense-story[data-kind="cover"] .story-slide h1{font-size:clamp(34px,5.2vw,78px);max-width:960px;line-height:1.04}
-#defense-story[data-kind="cover"] .story-metric{background:#154c34;border:1px solid #497a62}
-#defense-story[data-kind="cover"] .story-metric:first-child{background:#a81720;border-color:#db6b71}
+#defense-story[data-kind="cover"] #story-scene{display:grid;align-items:center;padding:clamp(18px,4vh,42px) clamp(18px,5vw,75px)}
+#defense-story[data-kind="cover"] .story-slide{width:100%;padding:clamp(22px,5vw,66px);border-radius:clamp(22px,3vw,38px);background:repeating-linear-gradient(128deg,transparent 0 115px,#006a301b 116px 228px),#00853b;color:white}
+#defense-story[data-kind="cover"] .story-slide h1{font-size:clamp(32px,min(4.6vw,8vh),66px);max-width:960px;line-height:1.04}
+#defense-story[data-kind="cover"] .story-metric{background:#006b33;border:1px solid #ffffff36}
+#defense-story[data-kind="cover"] .story-metric:first-child{background:#d81a22;border-color:#ffffff48}
 #defense-story[data-kind="cover"] .story-metric dd{color:#fff}
 #defense-story[data-kind="guide"] .story-content{display:grid;grid-template-rows:auto minmax(0,1fr)}
 #defense-story[data-kind="guide"] .story-slide{max-width:1680px;padding:12px clamp(15px,3vw,48px) 10px;display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,1fr);align-items:center;column-gap:24px;row-gap:3px;animation:none}
@@ -953,7 +977,22 @@ THIS SOFTWARE.
   .story-stats,.story-cards,.story-checks{grid-template-columns:1fr}
   #story-replay{right:12px;bottom:12px}
 }
-@media(max-height:760px){.story-slide{padding-top:22px}.story-lead{margin-bottom:13px}.story-slide h1{font-size:clamp(31px,4.4vw,63px)}}
+@media(max-height:800px){
+  .story-top,.story-nav{padding-block:7px}
+  .story-slide{padding-block:19px 16px}
+  .story-lead{margin-bottom:12px}
+  .story-stats,.story-cards{margin-bottom:12px;gap:9px}
+  .story-cards{margin-top:10px}
+  .story-metric,.story-card{padding:10px 13px}
+  .story-metric dd{font-size:clamp(25px,min(3.5vw,6.6vh),48px)}
+  .story-takeaway,.story-source{margin-top:9px}
+  #defense-story[data-kind="implementation"] .story-slide{padding-top:18px}
+  #defense-story[data-kind="implementation"] .story-slide h1{font-size:clamp(31px,min(4vw,7vh),56px)}
+}
+@media(max-width:600px){
+  .story-benchmark-panel{grid-template-columns:minmax(0,1fr)}
+  .story-benchmark-legend{grid-template-columns:repeat(auto-fit,minmax(110px,1fr));font-size:13px}
+}
 @media(prefers-reduced-motion:reduce){.story-slide,.story-bar-fill,.story-column-fill,.story-finance-panel .receipts-line{animation:none}.story-nav::before,.story-extra>*{transition:none}}
 
 </style>
@@ -3449,7 +3488,7 @@ mapStyle();
       bars:[['Франшиза',120000,'120 000'],['Покупка местной сети',80000,'80 000'],['B2B-поставки СТМ',68000,'68 000'],['Пилот двух магазинов',12000,'12 000']],
       takeaway:'Местный партнёр помогает адаптировать формат и организовать закупки. Экономику выбранного способа проверяем отдельно.',source:'Data Dump · 05_RICE_А3 · оценки команды'},
     {chapter:'Выбор рынков',kind:'markets',title:'Расширили поиск и заново отобрали рынки',subtitle:'Сравнили страны по единым критериям. Казахстан и Кыргызстан вошли в первую волну нового плана. Конкретные районы и адреса ещё предстоит проверить.',
-      stats:[['195','стран в базе'],['86','стран с данными для оценки'],['15','рынков в полной программе']],
+      funnel:[['195','стран в базе'],['86','стран с данными для оценки'],['15','рынков в полной программе']],
       cards:[['1 · Пилоты','Казахстан и Кыргызстан. Проверка спроса, поставок и экономики магазина.'],['2 · Расширение','Шесть рынков в исходной модели. Очерёдность зависит от результатов пилота и готовности операторов.'],['3 · Сложные рынки','Семь рынков в исходной модели. Рассматриваются при отдельной оценке условий входа.']],
       takeaway:'Веса отбора: спрос, рост и конкуренция — по 25%, отношения с РФ — 15%, логистика — 10%.',source:'Предзащита · методика отбора рынков'},
     {chapter:'Проверка спроса',title:'Близость, цена и свежесть формируют предложение',subtitle:'17 ответов из онлайн-опроса. По указанным городам трое участников из Кыргызстана.',
@@ -3487,16 +3526,36 @@ mapStyle();
       chart:{title:'Доля топ-5 ритейлеров в обороте FMCG в России',data:[['2015',24.1],['2018',28.1],['2021',32.5],['2024',38.5],['2030',48,true],['2035',56,true],['2040',62,true]],unit:'%',max:70,source:'Данные и сценарный прогноз команды из блока 1 · INFOLine, Росстат и МСФО сетей'}},
     {title:'От гипотезы к повторному отбору',points:[['1 · Наметили города','Алматы и Бишкек были предварительным ориентиром для проверки формата у дома.'],['2 · Увидели пробел','Не хватало сопоставимых данных о других рынках, конкуренции и условиях входа.'],['3 · Переделали подход','Расширили воронку, ввели общие критерии и выделили три волны.']]},
     {title:'Как читать RICE',points:[['Охват × влияние × уверенность','Оценка отражает предполагаемый эффект для покупателей и уверенность команды.'],['÷ трудозатраты','Трудозатраты меняют приоритет. Источник оценок — рабочий лист команды ДЗ 2.1.']]},
-    {title:'Как сужали выборку',funnel:[['Страны в базе',195],['С данными для оценки',86],['Рынки в программе',15]],points:[['75%','Веса спроса, роста и конкуренции в сумме.'],['25%','Веса отношений с РФ и логистики в сумме.']]},
+    {title:'Что влияло на отбор',points:[['75%','Веса спроса, роста и конкуренции в сумме.'],['25%','Веса отношений с РФ и логистики в сумме.']]},
     {title:'Что проверим на фактических продажах',points:[['Первая покупка','Фиксируем первый чек и состав корзины.'],['Повторные визиты','Отслеживаем регулярность покупок и сравниваем с ожиданиями опроса.'],['Наличие','Сверяем запас ходовых товаров и причины упущенных продаж.']]},
-    {title:'Что взяли из международных аналогов',lead:'Масштабы приведены по предзащите. Сети работают в разных форматах и географиях.',points:[
-      ['7-Eleven · 85 000+ точек','Кластеры и местный мастер-франчайзи. Для первой волны проверяем плотность точек, общий маршрут и регулярность поставок.'],
-      ['Walmart · 11 000+ точек','Начало с соседних рынков и локализация. Перед переносом формата проверяем местную корзину, планировку и партнёра.'],
-      ['Auchan · 2 897 точек','Крупные форматы, затем усиление городских форматов. Сравниваем, как площадь и ассортимент влияют на экономику точки.']],
-      reference:'Бенчмарки из предзащиты, слайды 12–14: Seven & i, Walmart, Auchan Retail и ELO. По Auchan — данные на 30.06.2025, включая франшизы и цифровые точки.'},
+    {title:'Как росли международные сети',benchmarks:true},
     {title:'Что проверить до новых обязательств',points:[['Трафик','Фактические чеки по времени суток и повторные покупки.'],['Ликвидность','Помесячный платёжный календарь X5 и подтверждённый капитал партнёра.'],['Локации','Параметры помещения, условия договора и тест поставок.']]},
     {title:'Тест чувствительности по масштабу',lead:'Поступления −15%, выплаты +15%. NPV указан для полного, восьми- и шестирыночного вариантов.',cashFlow:true},
     {title:'Контрольный срез на конец 2028 года',points:[['96 магазинов','Казахстан по базовому плану.'],['19 магазинов','Кыргызстан по базовому плану.'],['115 магазинов','Две пилотные страны вместе.']]},
+  ];
+
+  // Опубликованные вехи с трёх графиков MVP V1. Абсцисса — годы с начала наблюдения.
+  const benchmarks = [
+    {name:'7-Eleven',title:'Рост сети в Азии',source:2,xLabel:'Лет с года первой точки',xTicks:[0,2,4,6,8,10,12,14,16,18,20],yTicks:[0,500,1000,1500,2000,2500,3000],
+      series:[
+        {label:'Япония',summary:'6 лет до 1 000',values:[[0,1],[2,100],[6,1000],[10,2000],[13,3000]],dashed:true},
+        {label:'Таиланд',summary:'9 лет до 1 000',values:[[0,1],[9,1000],[13,2000],[16,3000]],dashed:true},
+        {label:'Тайвань',summary:'15 лет до 1 000',values:[[0,1],[6,100],[8,200],[9,300],[15,1000],[19,2000]],dashed:true},
+      ],
+      note:'Пунктир соединяет опубликованные вехи. Для пилота берём плотную сеть точек в районе и общий маршрут поставок.'},
+    {name:'Auchan',title:'Рост сети гипермаркетов',source:3,xLabel:'Лет с года первой точки',xTicks:[0,2,4,6,8,10,12,14,16],yTicks:[0,5,10,15,20,25,30,35],
+      series:[
+        {label:'Испания · Alcampo',summary:'17 через 9 лет',values:[2,4,4,5,9,11,11,12,15,17,18,19,20,21,22,27].map((value,year) => [year,value]),acquisitionYear:15},
+        {label:'Румыния',summary:'33 через 9 лет',values:[1,4,6,7,7,9,11,31,32,33].map((value,year) => [year,value]),acquisitionYear:7},
+      ],
+      note:'Пунктир отмечает присоединение действовавших гипермаркетов. Для нашего формата отдельно проверяем, как площадь и ассортимент влияют на экономику точки.'},
+    {name:'Walmart',title:'Рост Walmart Supercenter и Sam’s Club',source:4,xLabel:'Лет с первого показанного среза на 31 января',xTicks:[0,1,2,3,4],yTicks:[0,10,20,30,40,50],
+      series:[
+        {label:'Мексика',summary:'+10,8 точки в год',values:[[0,3],[1,9],[2,33],[3,41],[4,46]]},
+        {label:'Бразилия',summary:'+2,3 точки в год',values:[[0,5],[1,5],[2,8],[3,14],[4,14]]},
+        {label:'Китай',summary:'+2,3 точки в год',values:[[0,2],[1,3],[2,5],[3,6],[4,11]]},
+      ],
+      note:'Темп — средний чистый прирост за четыре года. При выходе на новый рынок проверяем местную корзину, планировку и партнёра.'},
   ];
 
   const counts = screens.map((_, index) => String(index + 1).padStart(2,'0'));
@@ -3546,6 +3605,16 @@ mapStyle();
     heading.tabIndex = -1;
     const lead = paragraph(item.subtitle,'story-lead');
     result.append(heading,lead);
+    if (item.funnel) {
+      const funnel = el('ol','story-funnel');
+      funnel.setAttribute('aria-label','Воронка отбора рынков');
+      for (const [value,label] of item.funnel) {
+        const row = el('li');
+        row.append(el('strong','',value),el('span','',label));
+        funnel.append(row);
+      }
+      result.append(funnel);
+    }
     if (item.stats) {
       const row = el('dl','story-stats');
       for (const [value,label,magnitude] of item.stats) {
@@ -3647,22 +3716,84 @@ mapStyle();
     return graph;
   }
 
+  function renderBenchmarks() {
+    const section = el('section','story-benchmarks');
+    const choices = el('div','story-benchmark-choices');
+    choices.setAttribute('role','group');
+    choices.setAttribute('aria-label','Выбор международной сети');
+    const panel = el('div','story-benchmark-panel');
+    panel.id = 'story-benchmark-panel';
+    const buttons = benchmarks.map(company => {
+      const button = el('button','',company.name);
+      button.type = 'button';
+      button.setAttribute('aria-controls',panel.id);
+      return button;
+    });
+    function select(index) {
+      buttons.forEach((button,position) => button.setAttribute('aria-pressed',position === index));
+      const company = benchmarks[index];
+      const chart = renderBenchmarkChart(company);
+      const legend = el('ul','story-benchmark-legend');
+      for (const [position,series] of company.series.entries()) {
+        const row = el('li',`series-${position}`);
+        row.append(el('span','',series.label),el('strong','',series.summary));
+        legend.append(row);
+      }
+      panel.replaceChildren(el('h3','',company.title),chart,legend,paragraph(company.note,'story-benchmark-note'),
+        paragraph(`MVP V1 · слайд ${company.source} · график и источники команды`,'story-source'));
+    }
+    buttons.forEach((button,index) => button.addEventListener('click',() => select(index)));
+    choices.append(...buttons);
+    section.append(choices,panel);
+    select(0);
+    return section;
+  }
+
+  function renderBenchmarkChart(company) {
+    const x = d3.scaleLinear().domain([0,company.xTicks.at(-1)]).range([54,690]);
+    const y = d3.scaleLinear().domain([0,company.yTicks.at(-1)]).range([208,34]);
+    const svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
+    svg.setAttribute('class','story-benchmark-chart');
+    svg.setAttribute('viewBox','0 0 720 254');
+    svg.setAttribute('role','img');
+    svg.setAttribute('aria-label',`Количество магазинов. ${company.xLabel}. ${company.series.map(series =>
+      `${series.label}: ${series.values.map(([year,value]) => `год ${year} — ${value}`).join(', ')}`).join('. ')}`);
+    const chart = d3.select(svg);
+    chart.append('text').attr('x',54).attr('y',17).text('Количество магазинов');
+    for (const tick of company.yTicks) {
+      chart.append('line').attr('class','story-benchmark-grid').attr('x1',54).attr('x2',690).attr('y1',y(tick)).attr('y2',y(tick));
+      chart.append('text').attr('x',48).attr('y',y(tick)+4).attr('text-anchor','end').text(formatter.format(tick));
+    }
+    for (const tick of company.xTicks) {
+      chart.append('text').attr('x',x(tick)).attr('y',227).attr('text-anchor','middle').text(tick);
+    }
+    chart.append('text').attr('x',372).attr('y',250).attr('text-anchor','middle').text(company.xLabel);
+    const line = d3.line().x(([year]) => x(year)).y(([,value]) => y(value));
+    for (const [position,series] of company.series.entries()) {
+      const group = chart.append('g').attr('class',`series-${position}`);
+      const acquisition = series.values.findIndex(([year]) => year === series.acquisitionYear);
+      const segments = acquisition < 0 ? [[series.values,series.dashed]] : [
+        [series.values.slice(0,acquisition),false],
+        [series.values.slice(acquisition-1,acquisition+1),true],
+        [series.values.slice(acquisition),false],
+      ];
+      for (const [values,dashed] of segments) {
+        if (values.length < 2) continue;
+        group.append('path').attr('d',line(values)).attr('stroke-dasharray',dashed ? '6 4' : null);
+      }
+      for (const [year,value] of series.values) {
+        group.append('circle').attr('cx',x(year)).attr('cy',y(value)).attr('r',3.6)
+          .append('title').text(`${series.label} · год ${year} · ${formatter.format(value)}`);
+      }
+    }
+    return svg;
+  }
+
   function renderAdditional(item, section) {
     const panel = el('section','story-extra');
     panel.append(el('h2','',section.title));
     if (section.lead) panel.append(paragraph(section.lead));
-    if (section.funnel) {
-      const funnel = el('ol','story-funnel');
-      for (const [label,value] of section.funnel) {
-        const row = el('li');
-        const fill = el('span','story-bar-fill');
-        fill.setAttribute('aria-hidden','true');
-        fill.style.setProperty('--extent',`${100*value/section.funnel[0][1]}%`);
-        row.append(el('strong','',value),el('span','',label),fill);
-        funnel.append(row);
-      }
-      panel.append(funnel);
-    }
+    if (section.benchmarks) panel.append(renderBenchmarks());
     if (item.table) panel.append(renderComparison(item.table));
     if (section.cashFlow) {
       const rows = YEARS.map(value => data.programSummary?.find(row => row.scenario === 'base' && row.year === value))
@@ -3823,7 +3954,7 @@ mapStyle();
     const vertical = ['ArrowUp','ArrowDown'].includes(event.key);
     if (vertical && details.hidden) return;
     if (!vertical && !['Escape','ArrowLeft','ArrowRight',' '].includes(event.key)) return;
-    if (event.key === ' ' && event.target === pageToggle) return;
+    if (event.key === ' ' && (event.target === pageToggle || event.target.closest?.('.story-benchmark-choices'))) return;
     event.preventDefault();
     event.stopPropagation();
     if (event.repeat) return;
