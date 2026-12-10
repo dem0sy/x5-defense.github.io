@@ -824,16 +824,17 @@ THIS SOFTWARE.
   display:grid;grid-template-rows:auto minmax(0,1fr) auto;
   background:#f6f8f3;color:var(--story-ink);
 }
-#defense-story button{font:inherit;font-weight:800;min-height:44px;border-radius:999px;border:1px solid var(--story-line);padding:8px 18px;background:white}
-#defense-story button:hover{border-color:var(--story-green)}
-#defense-story button:disabled{opacity:.42;cursor:default}
+#defense-story :is(.story-top,.story-nav) button{font:inherit;font-weight:800;min-height:44px;border-radius:999px;border:1px solid var(--story-line);padding:8px 18px;background:white}
+#defense-story :is(.story-top,.story-nav) button:hover{border-color:var(--story-green)}
+#defense-story :is(.story-top,.story-nav) button:disabled{opacity:.42;cursor:default}
 .story-top,.story-nav{display:flex;align-items:center;gap:18px;padding:12px clamp(18px,5vw,75px);background:#fff;border-bottom:1px solid var(--story-line)}
 .story-top p{margin-left:auto;font-size:15px;font-weight:750;color:#3d5d4d}
 .story-brand{display:flex;align-items:center;gap:10px;font-size:clamp(16px,2vw,24px);letter-spacing:-.04em}
 .story-brand img{display:block;flex:none}
 .story-brand b{color:var(--story-red)}
-#defense-story .story-close{padding:0;width:44px;font-size:27px;line-height:1}
+#defense-story .story-top .story-close{padding:0;width:44px;font-size:27px;line-height:1}
 .story-content{min-height:0;overflow:auto;overscroll-behavior:contain}
+#defense-story:not([data-kind="guide"]) #story-scene{min-height:100%}
 .story-slide{max-width:1390px;margin:auto;padding:clamp(22px,4.2vw,66px) clamp(20px,5vw,75px) 25px;animation:story-enter .36s ease both}
 @keyframes story-enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 .story-slide h1{max-width:1050px;margin:0;padding:0;border:0;color:inherit;font-size:clamp(32px,5.25vw,76px);line-height:1.04;letter-spacing:-.064em}
@@ -843,11 +844,15 @@ THIS SOFTWARE.
 .story-metric{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:5px;padding:15px 19px;border-radius:15px;background:#dceee0}
 .story-metric dd{color:var(--story-green);font-size:clamp(25px,3.8vw,54px);line-height:1.06;font-weight:800;letter-spacing:-.06em;font-variant-numeric:tabular-nums}
 .story-metric dt{font-size:15px;font-weight:700}
-.story-metric:first-child{background:#fce5e5}
-.story-metric:first-child dd{color:var(--story-red-dark)}
+.story-metric.is-negative{background:#fce5e5}
+.story-metric.is-negative dd,.story-table .is-negative{color:var(--story-red-dark)}
+.story-magnitude{position:relative;display:block;isolation:isolate;height:5px;margin:10px 0 2px;background:#ffffffa8;border-radius:4px;overflow:hidden}
+.story-magnitude .story-bar-fill{background:var(--story-green)}
+.is-negative .story-magnitude .story-bar-fill{background:var(--story-red-dark)}
 .story-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr));gap:12px;margin:14px 0 18px}
 .story-card{background:white;border:1px solid var(--story-line);border-radius:15px;padding:16px 18px}
-.story-card h2{color:var(--story-green);font-size:clamp(17px,2vw,24px);letter-spacing:-.035em;margin:0 0 6px}
+.story-card :is(h2,h3){color:var(--story-green);font-size:clamp(17px,2vw,24px);letter-spacing:-.035em;margin:0 0 6px}
+#defense-story[data-kind="markets"] .story-slide .story-card h2{color:var(--story-red-dark)}
 .story-card p,.story-takeaway{font-size:clamp(16px,1.35vw,20px)}
 .story-takeaway{font-weight:750;border-left:4px solid #21834f;padding:2px 0 2px 13px;margin:14px 0 0;max-width:1040px}
 .story-source{font-size:13px;color:#425b50;margin-top:12px}
@@ -858,34 +863,44 @@ THIS SOFTWARE.
 #defense-story[data-kind="implementation"] .story-slide{padding-top:clamp(20px,3vw,40px)}
 #defense-story[data-kind="implementation"] .story-slide h1{font-size:clamp(31px,4.6vw,61px)}
 #defense-story[data-kind="implementation"] .story-card p{font-size:16px}
+#defense-story[data-kind="implementation"] .story-slide .story-cards{border-top:3px solid #89bfa1;padding-top:10px}
+#defense-story[data-kind="implementation"] .story-takeaway{border-color:var(--story-red);color:var(--story-red-dark)}
 .story-bars{list-style:none;padding:0;max-width:850px;margin:14px 0;display:grid;gap:7px}
 .story-bars li{position:relative;isolation:isolate;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:38px;padding:6px 12px;border-radius:8px;background:#edf2ed;overflow:hidden;font-weight:750}
 .story-bar-fill{position:absolute;inset:0 auto 0 0;z-index:-1;background:#c9e6d1;width:var(--extent);transform-origin:left;animation:story-bar .5s ease both}
-.story-bars li:first-child .story-bar-fill{background:#ffc9ca}
+#defense-story[data-kind="rice"] .story-bars li:not(:first-child) .story-bar-fill{background:#ffc9ca}
 @keyframes story-bar{from{transform:scaleX(0)}}
 .story-table-wrap{overflow:auto}
 .story-table{border-collapse:collapse;width:100%;margin-top:5px;border-bottom:1px solid var(--story-line);font-variant-numeric:tabular-nums}
 .story-table th,.story-table td{padding:10px 12px;text-align:right;border-top:1px solid var(--story-line);white-space:nowrap}
 .story-table th:first-child{text-align:left}
 .story-table tbody tr:last-child{background:#dceee0}
+.story-extra{max-width:1390px;margin:auto;padding:32px clamp(20px,5vw,75px) 48px;border-top:1px solid var(--story-line)}
+.story-extra>h2{font-size:clamp(26px,4vw,47px);letter-spacing:-.04em;margin-bottom:12px}
+.story-extra>p{margin-bottom:14px;font-size:18px}
+.story-extra>*{transition:opacity .34s ease,transform .34s ease}
+.story-extra .story-await-reveal{opacity:0;transform:translateY(14px)}
+.story-funnel{display:grid;gap:8px;list-style:none;padding:0;max-width:870px}
+.story-funnel li{position:relative;isolation:isolate;display:flex;align-items:center;gap:14px;min-height:50px;padding:8px 14px;border-radius:10px;background:#edf2ed;overflow:hidden}
+.story-funnel strong{font-size:23px}
+.story-await-reveal .story-bar-fill{animation:none;transform:scaleX(0)}
 .story-nav{border:0;border-top:1px solid var(--story-line);position:relative}
 .story-nav::before{content:'';position:absolute;left:0;top:-2px;height:3px;width:var(--story-progress);background:var(--story-red);transition:width .28s}
 #story-index{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:750}
 .story-keyhint{color:#425b50;font-size:14px}
 #defense-story #story-next{margin-left:auto;color:white;background:var(--story-red);border-color:var(--story-red)}
 #defense-story #story-next:hover{background:var(--story-red-dark)}
-#defense-story[data-kind="cover"] .story-content{display:grid}
 #defense-story[data-kind="cover"] #story-scene{background:radial-gradient(ellipse at 87% 38%,#207849 0,transparent 58%),#073723;color:white;display:grid;align-items:center}
 #defense-story[data-kind="cover"] .story-slide{width:100%;padding-block:26px 36px}
-#defense-story[data-kind="cover"] .story-slide h1{font-size:clamp(43px,8.6vw,124px);max-width:1060px;line-height:.98}
+#defense-story[data-kind="cover"] .story-slide h1{font-size:clamp(34px,5.2vw,78px);max-width:960px;line-height:1.04}
 #defense-story[data-kind="cover"] .story-metric{background:#154c34;border:1px solid #497a62}
 #defense-story[data-kind="cover"] .story-metric:first-child{background:#a81720;border-color:#db6b71}
 #defense-story[data-kind="cover"] .story-metric dd{color:#fff}
 #defense-story[data-kind="guide"] .story-content{display:grid;grid-template-rows:auto minmax(0,1fr)}
-#defense-story[data-kind="guide"] .story-slide{max-width:1680px;padding:13px clamp(15px,3vw,48px) 10px}
+#defense-story[data-kind="guide"] .story-slide{max-width:1680px;padding:12px clamp(15px,3vw,48px) 10px;display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,1fr);align-items:center;column-gap:24px;row-gap:3px;animation:none}
 #defense-story[data-kind="guide"] .story-slide h1{font-size:clamp(23px,3vw,34px)}
-#defense-story[data-kind="guide"] .story-lead{margin:5px 0;font-size:16px}
-#defense-story[data-kind="guide"] .story-takeaway{margin-top:7px;font-size:16px}
+#defense-story[data-kind="guide"] .story-lead{grid-column:1;margin:0;font-size:16px}
+#defense-story[data-kind="guide"] .story-guide-note{grid-column:2;grid-row:1 / span 2;margin:0;background:#fff;border:1px solid var(--story-line);border-left:4px solid var(--story-red);border-radius:11px;padding:9px 13px;font-size:16px}
 #story-map-slot{min-height:0;padding:0 clamp(12px,3vw,48px) 12px}
 #story-map-slot .workspace{padding:0;max-height:none;height:100%;gap:16px;align-items:stretch}
 #story-map-slot .workspace.story-with-summary{grid-template-columns:minmax(0,1.08fr) minmax(315px,1fr)}
@@ -901,11 +916,15 @@ THIS SOFTWARE.
 .story-finance-panel .program-overview{grid-template-columns:1fr;margin-bottom:15px;gap:12px}
 .story-finance-panel .program-table th,.story-finance-panel .program-table td{padding:6px}
 .story-finance-panel .receipts-chart svg{max-height:100px}
-.story-finance-panel .receipts-line{stroke-dasharray:1;stroke-dashoffset:0;animation:story-line .65s ease both}
+.story-finance-panel .receipts-line{stroke-dasharray:1;stroke-dashoffset:0;animation:story-line .65s .22s ease both}
+#defense-story[data-view="summary"] .marker{transition:none}
+#defense-story[data-view="summary"] .marker.is-entering{--alpha:1}
 @keyframes story-line{from{stroke-dashoffset:1}}
 #story-replay{position:fixed;z-index:9;right:24px;bottom:15px;background:#075534;color:white;border-color:#075534;box-shadow:0 3px 12px #163c3730}
 @media(max-width:760px){
   #defense-story[data-kind="guide"] .story-content{display:block}
+  #defense-story[data-kind="guide"] .story-slide{grid-template-columns:1fr}
+  #defense-story[data-kind="guide"] .story-guide-note{grid-column:1;grid-row:auto;margin-top:6px}
   #story-map-slot .workspace,#story-map-slot .workspace.story-with-summary{grid-template-columns:1fr;height:auto}
   #story-map-slot .map-stage{min-height:310px}
 }
@@ -918,7 +937,7 @@ THIS SOFTWARE.
   #story-replay{right:12px;bottom:12px}
 }
 @media(max-height:760px){.story-slide{padding-top:22px}.story-lead{margin-bottom:13px}.story-slide h1{font-size:clamp(31px,4.4vw,63px)}}
-@media(prefers-reduced-motion:reduce){.story-slide,.story-bar-fill,.story-finance-panel .receipts-line{animation:none}.story-nav::before{transition:none}}
+@media(prefers-reduced-motion:reduce){.story-slide,.story-bar-fill,.story-finance-panel .receipts-line{animation:none}.story-nav::before,.story-extra>*{transition:none}}
 
 </style>
 </head>
@@ -3352,6 +3371,7 @@ mapStyle();
   <div class="story-content">
     <div id="story-scene"></div>
     <div id="story-map-slot" hidden></div>
+    <div id="story-details"></div>
   </div>
   <footer class="story-nav" aria-label="Навигация по презентации">
     <button id="story-back" type="button">Назад</button>
@@ -3368,6 +3388,8 @@ mapStyle();
 {
   const layer = document.querySelector('#defense-story');
   const scene = layer.querySelector('#story-scene');
+  const details = layer.querySelector('#story-details');
+  const scrollArea = scene.parentElement;
   const indexLabel = layer.querySelector('#story-index');
   const previous = layer.querySelector('#story-back');
   const next = layer.querySelector('#story-next');
@@ -3386,7 +3408,7 @@ mapStyle();
   financePanel.setAttribute('aria-label','Итоги проекта');
   financePanel.hidden = true;
   financePanel.tabIndex = 0;
-  financePanel.append(el('h2','','Итоги проекта'),el('p','','Весь проект · все волны'));
+  financePanel.append(el('h2','','Итоги проекта'),el('p','','Базовый сценарий · полный вариант на 15 рынков'));
   workspace.append(financePanel);
 
   // Content, evidence and chart labels for the draft. The spoken script is separate.
@@ -3402,17 +3424,18 @@ mapStyle();
       stats:[['+7,5%','реальный рост розницы Казахстана в 2025 году'],['20,5 млн','жителей Казахстана на 1 января 2026 года']],
       cards:[['Автоматизация','Для расчёта эффекта нужны замеры конкретной операции и затраты на внедрение.'],['Международный рост','В Алматы проверяем, можно ли перенести формат повседневных покупок и привлечь новых клиентов.']],
       takeaway:'Масштаб рынка обосновывает дальнейшую проверку спроса и конкурентоспособности.',source:'ДЗ 2.1 · выбор области · БНС Казахстана, 2025–2026'},
-    {chapter:'Выбор инициативы',title:'Франшиза лидирует в предварительной оценке RICE',subtitle:'Сравнили четыре способа выхода по охвату, влиянию, уверенности и трудозатратам.',
+    {chapter:'Выбор инициативы',kind:'rice',title:'Франшиза лидирует в предварительной оценке RICE',subtitle:'Сравнили четыре способа выхода по охвату, влиянию, уверенности и трудозатратам.',
       bars:[['Франшиза',120000,'120 000'],['Покупка местной сети',80000,'80 000'],['B2B-поставки СТМ',68000,'68 000'],['Пилот двух магазинов',12000,'12 000']],
       takeaway:'Местный партнёр помогает адаптировать формат и организовать закупки. Экономику выбранного способа проверяем отдельно.',source:'Data Dump · 05_RICE_А3 · оценки команды'},
-    {chapter:'Выбор рынков',title:'От Алматы и Бишкека к трём волнам',subtitle:'Начальный выбор рынков требовал обоснования. Команда расширила поиск и сравнила страны по единым критериям.',
+    {chapter:'Выбор рынков',kind:'markets',title:'От Алматы и Бишкека к трём волнам',subtitle:'Начальный выбор рынков требовал обоснования. Команда расширила поиск и сравнила страны по единым критериям.',
       stats:[['195','стран в базе'],['86','стран с данными для оценки'],['15','рынков в полной программе']],
       cards:[['1 · Пилоты','Казахстан и Кыргызстан. Проверка спроса, поставок и экономики магазина.'],['2 · Расширение','Шесть рынков в исходной модели. Очерёдность зависит от результатов пилота и готовности операторов.'],['3 · Сложные рынки','Семь рынков в исходной модели. Рассматриваются при отдельной оценке условий входа.']],
       takeaway:'Веса отбора: спрос, рост и конкуренция — по 25%, отношения с РФ — 15%, логистика — 10%.',source:'Предзащита · методика отбора рынков'},
     {chapter:'Проверка спроса',title:'Близость, цена и свежесть формируют предложение',subtitle:'17 ответов из онлайн-опроса. По указанным городам трое участников из Кыргызстана.',
+      barScale:17,
       stats:[['14 из 17','попробовали бы магазин рядом с домом'],['14 из 17','ходили бы еженедельно при удачной первой покупке']],
-      bars:[['Цена',13,'13 из 17'],['Близость',12,'12 из 17'],['Свежесть',10,'10 из 17'],['Наличие нужных товаров',9,'9 из 17']],
-      takeaway:'Для пилота измеряем реальные покупки и возвраты. Опрос отражает заявленные намерения.',source:'Data Dump ДЗ 3.2 · результаты проверки'},
+      bars:[['Цена',13,'13 из 17'],['Близость',12,'12 из 17'],['Свежесть',10,'10 из 17'],['Отмечали отсутствие нужных товаров',9,'9 из 17']],
+      takeaway:'На пилоте измеряем первые и повторные покупки. Опрос отражает заявленные намерения.',source:'Data Dump ДЗ 3.2 · результаты проверки'},
     {chapter:'Итоговое предложение',title:'Магазин у дома под управлением местного оператора',subtitle:'Первые точки размещаем группой в одном районе. Так можно проверить общую доставку и спрос на повседневную корзину.',
       cards:[['Покупатель','Доступная корзина, свежие продукты и наличие ходовых товаров в пешей доступности.'],['Местный оператор','Помещения, персонал, заказы, поставки и ежедневная работа магазинов.'],['X5','Бренд, стандарты качества, обучение и технологии. Поступления от роялти, взносов и торговой маржи.']],
       stats:[['2% вместо 4%','тестовая ставка роялти первые 6 месяцев продаж страны'],['+6 месяцев','до зрелости для 25% новых точек пилотных рынков']],
@@ -3420,10 +3443,10 @@ mapStyle();
     {chapter:'Риски',title:'Три условия, от которых зависит расширение',subtitle:'До следующей волны нужно проверить спрос, возможность финансирования и готовность к открытиям.',
       cards:[['Спрос','Ориентиры модели — около 592 чеков в день в Казахстане и 523 в Кыргызстане при модельной корзине. Проверяем фактический чек и повторные покупки.'],['Финансирование','Расчётный дефицит X5 по остаткам на конец года достигает 1,59 млрд ₽. Нужны помесячный платёжный план и подтверждение капитала операторов.'],['Готовность открытий','Подтверждаем площадь и доступность помещения, условия аренды, разрешения и маршрут поставки.']],
       takeaway:'Статус адреса на карте — кандидат для проверки.',source:'X5-Risks · Решение и реестр рисков'},
-    {chapter:'Экономика',kind:'finance',title:'Меньший масштаб лучше выдерживает совместный удар',subtitle:'Прибыль X5 после налогов за 2027–2031 годы · полный вариант на 15 рынков.',
-      stats:[['+5,22 млрд ₽','базовый сценарий'],['+12,76 млрд ₽','оптимистичный сценарий'],['−3,01 млрд ₽','стрессовый сценарий']],
-      table:{headers:['Вариант','Точек к 2031','NPV в базе','NPV в тесте'],rows:[['15 рынков','1 226','+1 369 млн ₽','−171 млн ₽'],['8 рынков','945','+1 745 млн ₽','+400 млн ₽'],['6 рынков','780','+1 721 млн ₽','+486 млн ₽']]},
-      takeaway:'Тест чувствительности: поступления −15%, выплаты +15%. Вариант на шесть рынков — пять целевых стран и Малайзия при подтверждении партнёра.',source:'Финмодель ДЗ 3.2 · X5-Strategy, «Сравнение»'},
+    {chapter:'Экономика',kind:'finance',title:'Прибыль X5 зависит от сценария и масштаба',subtitle:'Прибыль X5 после налогов за 2027–2031 годы · полный вариант на 15 рынков.',
+      stats:[['+5,22 млрд ₽','базовый сценарий',5.22],['+12,76 млрд ₽','оптимистичный сценарий',12.76],['−3,01 млрд ₽','стрессовый сценарий',-3.01]],
+      table:{headers:['Вариант','Точек к 2031','NPV в базе','NPV в тесте'],rows:[['15 рынков','1 226','+1 369 млн ₽','−171 млн ₽'],['8 рынков','945','+1 745 млн ₽','+400 млн ₽'],['6 рынков · условная рекомендация','780','+1 721 млн ₽','+486 млн ₽']]},
+      takeaway:'Вариант на шесть рынков — пять целевых стран и Малайзия при подтверждении партнёра.',source:'Финмодель ДЗ 3.2 · X5-Strategy, «Сравнение»'},
     {chapter:'Внедрение',kind:'implementation',title:'Как запускаем и когда расширяемся',subtitle:'Три волны по календарю финмодели. Следующие запуски зависят от результатов проверок.',
       cards:[['2027 · Пилоты','Казахстан — июль, Кыргызстан — октябрь. Директор по франшизе. Команда запуска из 5–7 человек, ИТ-интеграторы и юристы.'],['2028–2029 · Расширение','Старт в Узбекистане в июле 2028. Региональный директор. Менеджеры по партнёрам, локализация ИТ и аудит.'],['2030–2031 · Сложные рынки','Первый старт в календаре — июль 2030. Вице-президент по глобальному развитию. Команда сделок и совместных предприятий, адаптация под местные рынки.']],
       checks:[['Переход 1 → 2','Трафик пилотов ≥90% плана, EBITDA оператора >0 и подтверждённое финансирование. Ориентир безубыточности нового магазина с РЦ и офисом — 592 чека в день в Казахстане и 523 в Кыргызстане.'],['Переход 2 → 3','Проверяем темп открытий, долю логистики и закупок в выручке и покрытие расходов международной дирекции роялти и взносами второй волны. Срез на конец 2028 — 115 магазинов по плану в двух пилотных странах.']],
@@ -3433,12 +3456,35 @@ mapStyle();
     {chapter:'Демонстрация MVP',kind:'guide',title:'От страны к отдельной точке',subtitle:'Открываем карточку одного из кандидатов.',
       guide:'В карточке видно расположение и модельную экономику точки за первые 12 месяцев и за зрелый год.',view:'location'},
     {chapter:'Демонстрация MVP',kind:'guide',title:'2031 · масштаб программы',subtitle:'Переходим к концу горизонта.',
-      guide:'В базе модель планирует 1 226 магазинов. На карте 235 адресов-кандидатов. Справа открыта сводка «Итоги проекта».',view:'summary'},
+      guide:'1 226 магазинов по плану · 235 адресов-кандидатов на карте.',view:'summary'},
+  ];
+
+  const additionalSections = [
+    {title:'Три масштаба решения',points:[['2 страны','Казахстан и Кыргызстан проверяют стартовый формат.'],['6 рынков','Вариант расширения при подтверждении партнёра в Малайзии.'],['15 рынков','Полный горизонт исходной финмодели.']]},
+    {title:'Как устроена защита',points:[['Исследование','От диагностики X5 и отбора идей к выбору рынков.'],['Проверка и расчёт','Опрос покупателей, MVP, риски, финмодель и внедрение.'],['Демонстрация','Глобус, карточки и экономика по годам.']]},
+    {title:'Как тренды превратились в вопросы для X5',points:[['Покупатель','Как меняются регулярность походов и состав повседневной корзины?'],['Операции','Какие процессы дают выигрыш при автоматизации?'],['Поставки','Какие категории наиболее чувствительны к перебоям и затратам?']]},
+    {title:'Что ещё нужно проверить в Алматы',points:[['Спрос','Частоту визитов и ценность формата для жителей района.'],['Конкуренция','Сопоставимую корзину, наличие товаров и доступность местных магазинов.'],['Экономика входа','Аренду, персонал, поставки и реальный трафик.']]},
+    {title:'Как читать RICE',points:[['Охват × влияние × уверенность','Оценка отражает предполагаемый эффект для покупателей и уверенность команды.'],['÷ трудозатраты','Трудозатраты меняют приоритет. Источник оценок — рабочий лист команды ДЗ 2.1.']]},
+    {title:'Как сужали выборку',funnel:[['Страны в базе',195],['С данными для оценки',86],['Рынки в программе',15]],points:[['75%','Веса спроса, роста и конкуренции в сумме.'],['25%','Веса отношений с РФ и логистики в сумме.']]},
+    {title:'Что проверим на фактических продажах',points:[['Первая покупка','Фиксируем первый чек и состав корзины.'],['Повторные визиты','Отслеживаем регулярность покупок и сравниваем с ожиданиями опроса.'],['Наличие','Сверяем запас ходовых товаров и причины упущенных продаж.']]},
+    {title:'Как устроена экономика формата',points:[['Группа магазинов','Плотность точек в районе помогает организовать общий маршрут поставок.'],['Местный оператор','Ведёт операционную деятельность и отвечает за экономику точки.'],['X5','Зарабатывает на роялти, взносах и торговой марже.']]},
+    {title:'Что проверить до новых обязательств',points:[['Трафик','Фактические чеки по времени суток и повторные покупки.'],['Ликвидность','Помесячный платёжный календарь X5 и подтверждённый капитал партнёра.'],['Локации','Параметры помещения, условия договора и тест поставок.']]},
+    {title:'Тест чувствительности по масштабу',lead:'Поступления −15%, выплаты +15%. NPV указан для полного, восьми- и шестирыночного вариантов.'},
+    {title:'Контрольный срез на конец 2028 года',points:[['96 магазинов','Казахстан по базовому плану.'],['19 магазинов','Кыргызстан по базовому плану.'],['115 магазинов','Две пилотные страны вместе.']]},
   ];
 
   const counts = screens.map((_, index) => String(index + 1).padStart(2,'0'));
   let current = 0;
   let playing = false;
+  const revealObserver = typeof IntersectionObserver === 'function'
+    ? new IntersectionObserver(entries => {
+      for (const {target,isIntersecting} of entries) {
+        if (!isIntersecting) continue;
+        target.classList.remove('story-await-reveal');
+        revealObserver.unobserve(target);
+      }
+    },{root:scrollArea,threshold:0.06})
+    : null;
 
   function paragraph(text, className = '') {
     return el('p',className,text);
@@ -3476,11 +3522,21 @@ mapStyle();
     result.append(heading,lead);
     if (item.stats) {
       const row = el('dl','story-stats');
-      for (const [value,label] of item.stats) {
+      for (const [value,label,magnitude] of item.stats) {
         const metric = el('div','story-metric');
+        if (item.kind === 'finance' && value.startsWith('−')) metric.classList.add('is-negative');
         const number = el('dd','',value);
         animateMetric(number,value);
         metric.append(el('dt','',label),number);
+        if (magnitude != null) {
+          const track = el('span','story-magnitude');
+          const fill = el('span','story-bar-fill');
+          const max = Math.max(...item.stats.map(stat => Math.abs(stat[2])));
+          fill.style.setProperty('--extent',`${100*Math.abs(magnitude)/max}%`);
+          track.setAttribute('aria-hidden','true');
+          track.append(fill);
+          number.append(track);
+        }
         row.append(metric);
       }
       result.append(row);
@@ -3505,7 +3561,7 @@ mapStyle();
     }
     if (item.bars) {
       const list = el('ul','story-bars');
-      const peak = Math.max(...item.bars.map(([,value]) => value));
+      const peak = item.barScale ?? Math.max(...item.bars.map(([,value]) => value));
       for (const [label,value,description] of item.bars) {
         const bar = el('li');
         const fill = el('span','story-bar-fill');
@@ -3516,30 +3572,64 @@ mapStyle();
       }
       result.append(list);
     }
-    if (item.table) {
-      const region = el('div','story-table-wrap');
-      const table = el('table','story-table');
-      const header = table.createTHead().insertRow();
-      for (const title of item.table.headers) {
-        const cell = el('th','',title);
-        cell.scope = 'col';
-        header.append(cell);
-      }
-      const body = table.createTBody();
-      for (const values of item.table.rows) {
-        const row = body.insertRow();
-        const label = el('th','',values[0]);
-        label.scope = 'row';
-        row.append(label);
-        for (const number of values.slice(1)) row.insertCell().textContent = number;
-      }
-      region.append(table);
-      result.append(region);
-    }
-    if (item.guide) result.append(paragraph(item.guide,'story-takeaway'));
+    if (item.guide) result.append(paragraph(item.guide,'story-takeaway story-guide-note'));
     if (item.takeaway) result.append(paragraph(item.takeaway,'story-takeaway'));
     if (item.source) result.append(paragraph(item.source,'story-source'));
     return result;
+  }
+
+  function renderComparison(tableData) {
+    const region = el('div','story-table-wrap');
+    const table = el('table','story-table');
+    const header = table.createTHead().insertRow();
+    for (const title of tableData.headers) {
+      const cell = el('th','',title);
+      cell.scope = 'col';
+      header.append(cell);
+    }
+    const body = table.createTBody();
+    for (const [title,...values] of tableData.rows) {
+      const row = body.insertRow();
+      const label = el('th','',title);
+      label.scope = 'row';
+      row.append(label);
+      for (const number of values) {
+        const cell = row.insertCell();
+        cell.textContent = number;
+        if (number.startsWith('−')) cell.classList.add('is-negative');
+      }
+    }
+    region.append(table);
+    return region;
+  }
+
+  function renderAdditional(item, section) {
+    const panel = el('section','story-extra');
+    panel.append(el('h2','',section.title));
+    if (section.lead) panel.append(paragraph(section.lead));
+    if (section.funnel) {
+      const funnel = el('ol','story-funnel');
+      for (const [label,value] of section.funnel) {
+        const row = el('li');
+        const fill = el('span','story-bar-fill');
+        fill.setAttribute('aria-hidden','true');
+        fill.style.setProperty('--extent',`${100*value/section.funnel[0][1]}%`);
+        row.append(el('strong','',value),el('span','',label),fill);
+        funnel.append(row);
+      }
+      panel.append(funnel);
+    }
+    if (item.table) panel.append(renderComparison(item.table));
+    if (section.points) {
+      const grid = el('div','story-cards story-details-grid');
+      for (const [label,description] of section.points) {
+        const card = el('section','story-card');
+        card.append(el('h3','',label),paragraph(description));
+        grid.append(card);
+      }
+      panel.append(grid);
+    }
+    return panel;
   }
 
   function guideMap(view) {
@@ -3548,7 +3638,20 @@ mapStyle();
     scenario = 'base';
     waves.clear();
     for (const wave of WAVES) waves.add(wave.id);
-    changeYear(view === 'summary' ? 2031 : 2027);
+    if (view === 'summary') {
+      stopPlayback();
+      stopGlobeMove();
+      playbackElapsed = 0;
+      year = 2031;
+      selected = null;
+      for (const country of data.countries) {
+        if (launchYear(country) <= year) marketAppearance.set(country.iso3,null);
+      }
+      setView(INITIAL_VIEW,1);
+      renderState();
+      return;
+    }
+    changeYear(2027);
     if (view === 'location') {
       const location = eligibleLocations.find(item => item.iso3 === 'KAZ');
       if (location) {
@@ -3558,23 +3661,35 @@ mapStyle();
     } else if (view === 'country') {
       selectCountry('KAZ');
       moveTo([67,47],1.45);
-    } else {
-      selected = null;
-      renderState();
-      moveTo(INITIAL_VIEW,1);
     }
   }
 
   function showScreen() {
     const item = screens[current];
+    const extra = additionalSections[current];
     layer.dataset.kind = item.kind || 'content';
+    layer.dataset.view = item.view || '';
     layer.querySelector('#story-chapter').textContent = item.chapter;
     indexLabel.textContent = `${counts[current]} / ${counts.at(-1)}`;
     layer.style.setProperty('--story-progress',`${100*(current+1)/screens.length}%`);
     previous.disabled = current === 0;
     next.textContent = current === screens.length - 1 ? 'Открыть глобус' : 'Далее';
+    layer.querySelector('.story-keyhint').textContent = extra ? 'Прокрутка — подробнее · Стрелки или пробел — по слайдам' : 'Пробел или стрелки';
     scene.replaceChildren(renderContent(item));
-    scene.parentElement.scrollTop = 0;
+    revealObserver?.disconnect();
+    details.replaceChildren();
+    details.hidden = !extra;
+    if (extra) {
+      const panel = renderAdditional(item,extra);
+      details.append(panel);
+      if (revealObserver && !reducedMotion.matches) {
+        for (const block of panel.children) {
+          block.classList.add('story-await-reveal');
+          revealObserver.observe(block);
+        }
+      }
+    }
+    scrollArea.scrollTop = 0;
     arrangeGuide(item.view);
     if (item.view) guideMap(item.view);
     if (item.view === 'summary') {
