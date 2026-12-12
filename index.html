@@ -1031,6 +1031,7 @@ THIS SOFTWARE.
 .story-annual-values dt{grid-column:1/-1;color:#484d53;font-size:13px}
 .story-annual-values dd{font-size:clamp(17px,2.1vw,27px);font-weight:800;letter-spacing:-.03em}
 .story-annual-values span{color:var(--story-green);font-weight:750}
+.story-annual-values .is-negative :is(dd,span){color:var(--story-red-dark)}
 .story-sensitivity{display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);gap:18px}
 .story-sensitivity>*{background:white;border:1px solid var(--story-line);border-radius:20px}
 .story-sensitivity .receipts-chart{margin:0;max-width:none;padding:17px}
@@ -4190,8 +4191,8 @@ mapStyle();
     const block = el('section','story-annual');
     block.append(el('h2','','Прибыль X5 за 2031 год по сценариям'));
     const row = el('dl','story-annual-values');
-    for (const [index,[value,share]] of [['3,13 млрд ₽','13,10%'],['6,34 млрд ₽','26,52%'],['0,10 млрд ₽','0,41%']].entries()) {
-      const cell = el('div');
+    for (const [index,[value,share]] of [['3,13 млрд ₽','13,10%'],['6,34 млрд ₽','26,52%'],['−0,10 млрд ₽','−0,41%']].entries()) {
+      const cell = el('div',value.startsWith('−') ? 'is-negative' : '');
       cell.append(el('dt','',SCENARIOS[index].name),el('dd','',value),el('span','',share));
       row.append(cell);
     }
